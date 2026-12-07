@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"dossie_serra_negra_z08"
+title = "Dossiê Final — Projeto Serra Negra (1969–1986)"
+zone_id = &"Z08_LaboratorioHidreletrica"
+doc_type = 2
+year_label = "1986"
+body_text = "ARQUIVO ULTRASECRETO — SUBSOLO PCH-TAPERA. A barragem alimenta exclusivamente o bloco biológico subterrâneo. Relatórios de campo do Incidente da Quaresma (março de 1986) confirmam a fuga do Espécime Alfa (Lobisomem) e do Vetor Menor (Chupa-Cabra) após blecaute das travas."
+unlocks_flag = &"clue_dossie_final_serra_negra"
+clue_points = 5

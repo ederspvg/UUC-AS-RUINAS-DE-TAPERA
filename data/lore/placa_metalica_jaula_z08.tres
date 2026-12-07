@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"placa_metalica_jaula_z08"
+title = "Placa Metálica da Jaula 01 (Espécime Alfa)"
+zone_id = &"Z08_LaboratorioHidreletrica"
+doc_type = 2
+year_label = "1986"
+body_text = "Chapa de identificação arrancada da jaula principal, idêntica ao fragmento cravado no rastro da fera que atacou Sebastião há 4 anos. Confirma origem militar e ineficácia de munição comum de chumbo."
+unlocks_flag = &"tiao_find_metal_tag"
+clue_points = 3

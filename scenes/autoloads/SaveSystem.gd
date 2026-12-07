@@ -4,6 +4,26 @@ extends Node
 
 const DEFAULT_SAVE_DIR: String = "user://saves"
 
+const ARCHETYPE_ENDINGS: Dictionary = {
+	&"clara_youtuber": {
+		"trophy_id": &"trophy_clara_sinal_revelado",
+		"title": "Sinal Revelado",
+		"summary": "Clara recuperou o cartão SD de Daniel no Bio-Lab e expôs a conspiração do Projeto Serra Negra ao UUC.",
+	},
+	&"sebastiao_cacador": {
+		"trophy_id": &"trophy_tiao_presa_militar",
+		"title": "A Fera Sob o Aço",
+		"summary": "Tião descobriu a placa militar nas jaulas rompidas, provando que sua presa não era um bicho comum da mata.",
+	},
+	&"leo_espectro": {
+		"trophy_id": &"trophy_leo_frequencia_oculta",
+		"title": "Frequência Oculta",
+		"summary": "Léo, Rafael e Bia cruzaram os registros EMF das turbinas da PCH-Tapera com os arquivos biológicos de 1986.",
+	},
+}
+
+signal expedition_completed(profile_id: StringName, ending_data: Dictionary)
+
 var save_directory: String = DEFAULT_SAVE_DIR
 var active_profile_id: StringName = &"clara_youtuber"
 var currency_brl: int = 100
@@ -85,6 +105,30 @@ func get_zone_state(zone_id: StringName, key: String, default_value: Variant = n
 func unlock_trophy(trophy_id: StringName) -> void:
 	if trophy_id != &"" and not unlocked_trophies.has(trophy_id):
 		unlocked_trophies.append(trophy_id)
+
+
+func has_trophy(trophy_id: StringName) -> bool:
+	return unlocked_trophies.has(trophy_id)
+
+
+func get_ending_for_profile(profile_id: StringName = active_profile_id) -> Dictionary:
+	if ARCHETYPE_ENDINGS.has(profile_id):
+		return (ARCHETYPE_ENDINGS[profile_id] as Dictionary).duplicate(true)
+	return {
+		"trophy_id": StringName("trophy_%s_sobrevivente" % String(profile_id)),
+		"title": "Sobrevivente da Serra Negra",
+		"summary": "O agente UUC (%s) sobreviveu ao subsolo da PCH-Tapera e extraiu os dossiês de 1986." % String(profile_id),
+	}
+
+
+func complete_expedition(profile_id: StringName = active_profile_id) -> Dictionary:
+	var ending: Dictionary = get_ending_for_profile(profile_id)
+	var trophy_id: StringName = ending["trophy_id"] as StringName
+	unlock_trophy(trophy_id)
+	set_flag(&"expedition_completed", true)
+	set_flag(StringName("ending_" + String(profile_id)), true)
+	expedition_completed.emit(profile_id, ending)
+	return ending
 
 
 func unlock_character_slot(char_id: StringName) -> void:

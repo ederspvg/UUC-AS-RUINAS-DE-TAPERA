@@ -12,19 +12,19 @@
 ## 1. ESTADO ATUAL DA SESSÃO (PONTO DE RETOMADA)
 
 * **Versão do Escopo:** `v1.0` (`escopo-game.MD`)
-* **Sprint Ativo:** `Sprint 09 — Z08_LaboratorioHidreletrica (O Clímax da Conspiração)`
-* **Sub-tarefa Atual:** `09.1 — Construir fachada de Hidrelétrica (barragem/turbinas) + acesso ao subsolo biológico`
-* **Status Geral:** `SPRINT 08 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 09`
-* **Último Commit no GitHub:** `feat(sprint-08): Z06_BunkerMataAtlantica, Z07_CatacumbasSecretas e puzzle do tunel da Hidreletrica` (Tag `v0.8.0`)
-* **Status dos Testes GUT:** `PASS — 14 scripts, 36/36 testes (700 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
+* **Sprint Ativo:** `Sprint 10 — Camada Sobrenatural (Camada 3) & Colaboração entre Personagens UUC`
+* **Sub-tarefa Atual:** `10.1 — Implementar Fantasma Telecinético (apaga luzes, arremessa RigidBody3D, reage a flash/EMF)`
+* **Status Geral:** `SPRINT 09 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 10`
+* **Último Commit no GitHub:** `feat(sprint-09): Z08_LaboratorioHidreletrica, alas do Bio-Lab, extracao e trofeus por arquetipo` (Tag `v0.9.0`)
+* **Status dos Testes GUT:** `PASS — 15 scripts, 38/38 testes (725 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
 * **Espaço Livre Estimado no SSD ("Hogwarts"):** `~56 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
 * **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0, Godot 4.7.2, FFmpeg 9.1 e Python 3.14.0 + numpy/pillow/scipy operacionais; git push requer execução fora do sandbox com http.sslBackend=openssl)`
 
 ### Próxima Ação Exata ao Acordar (Copiar/Executar)
-1. Confirmar autorização do Mestre para iniciar a **Sprint 09 (`09.1`)**.
-2. Construir `Z08_LaboratorioHidreletrica` (fachada de barragem/turbinas + elevador de carga descendo ao subsolo biológico: descontaminação, jaulas rompidas, tanques, dossiês do *Projeto Serra Negra* e rota de extração).
-3. Implementar finais e troféus específicos por arquétipo (`clara_youtuber`, `sebastiao_cacador`, `leo_espectro`) no `SaveSystem`.
-4. Atualizar `status.MD` marcando `09.1` como `[x]`.
+1. Confirmar autorização do Mestre para iniciar a **Sprint 10 (`10.1`)**.
+2. Implementar as 3 entidades da Camada Sobrenatural: `Fantasma Telecinético`, `Chupa-Cabra` (foge de fogo/sinalizador) e `Lobisomem / Experimento Alfa` (guiado por som/sangue).
+3. Implementar o sistema de Encontros Cooperativos UUC (aliado diferente do personagem ativo oferecendo cura/itens/dicas).
+4. Atualizar `status.MD` marcando `10.1` como `[x]`.
 
 ---
 
@@ -88,10 +88,10 @@
 * [x] `08.4` Testes GUT (cadeia completa de chaves/pistas Z02 $\rightarrow$ Z07 sem *soft-lock*) + Commit & Push (`v0.8.0`)
 
 ### Sprint 09 — `Z08_LaboratorioHidreletrica` (O Clímax da Conspiração)
-* [ ] `09.1` Construir fachada de Hidrelétrica (barragem/turbinas) + acesso ao subsolo biológico
-* [ ] `09.2` Construir alas do Bio-Lab (descontaminação, jaulas rompidas, tanques, arquivos militares, extração)
-* [ ] `09.3` Implementar finais/troféus específicos por arquétipo de personagem no `SaveSystem`
-* [ ] `09.4` Testes GUT (conclusão de expedição e registro de troféu) + Commit & Push (`v0.9.0`)
+* [x] `09.1` Construir fachada de Hidrelétrica (barragem/turbinas) + acesso ao subsolo biológico
+* [x] `09.2` Construir alas do Bio-Lab (descontaminação, jaulas rompidas, tanques, arquivos militares, extração)
+* [x] `09.3` Implementar finais/troféus específicos por arquétipo de personagem no `SaveSystem`
+* [x] `09.4` Testes GUT (conclusão de expedição e registro de troféu) + Commit & Push (`v0.9.0`)
 
 ### Sprint 10 — Camada Sobrenatural (Camada 3) & Colaboração entre Personagens UUC
 * [ ] `10.1` Implementar Fantasma Telecinético (apaga luzes, arremessa `RigidBody3D`, reage a flash/EMF)
@@ -130,7 +130,7 @@
   ```bash
   godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
   ```
-* **Último Resultado GUT:** `PASS — 14 scripts, 36/36 testes, 700 asserts, 0 erros (1.148s)`
+* **Último Resultado GUT:** `PASS — 15 scripts, 38/38 testes, 725 asserts, 0 erros (1.058s)`
 * **Patches Registrados em `patch-update.MD`:** `3 (PATCH-001, PATCH-002, PATCH-003)`
 
 ---
@@ -139,8 +139,8 @@
 
 | Data/Hora | Sprint/Tarefa | Resumo do Que Foi Feito | Próximo Passo Deixado |
 | :--- | :--- | :--- | :--- |
-| `2026-12-07 10:50` | `Sprint 04 (04.1–04.4)` | Geradas 18 texturas PBR e os 4 kits modulares (15 `.glb`) via Blender 5.3.0; implementados `ZoneDefinition`, `DungeonGraphGenerator` (BFS + deterioração + tempo < 500ms), `ZoneRouter` e `ZoneTransition` com GUT 25/25 verdes. | Iniciar `05.1` (`Z02_EstacaoFerroviaria`) após autorização do Mestre. |
 | `2026-12-07 10:59` | `Sprint 05 (05.1–05.4)` | Construídas `Z02_EstacaoFerroviaria.tscn` (03:14, vagões S-09/PCH-TAPERA), `Z03_CasasDeMaquinas.tscn` (`ElectricalFusePanel` destravando comportas Z04), `RottenFloorTrap` (rangido 0.8s + sangramento), `RustyIronHazard` e GUT 28/28 verdes. | Iniciar `06.1` (`Z04_GaleriasFluviais`) após autorização do Mestre. |
 | `2026-12-07 11:48` | `Sprint 06 (06.1–06.4)` | Construídas `Z04_GaleriasFluviais.tscn` (shader água turva, lentidão e `DrainageValve`), `Z05_GaleriasSubterraneas.tscn` (`DungeonGraphGenerator` + diário capataz), `ToxicGasPocket` (filtro de máscara + tosse sonora) e GUT 31/31 verdes. | Iniciar `07.1` (`ThreatDirector.gd`) após autorização do Mestre. |
 | `2026-12-07 12:08` | `Sprint 07 (07.1–07.4)` | Implementados `ThreatDirector` (FSM + árvore de decisão), `VisionCone3D`, `HearingRadius`, `ThreatActorBase` + FSM e 5 ameaças Camada 2 (`SecurityGuardNPC` + Rádio/Guarda Florestal, Ocupante, Cão Feral, Jacaré, Onça) com GUT 35/35 verdes. | Iniciar `08.1` (`Z06_BunkerMataAtlantica`) após autorização do Mestre. |
 | `2026-12-07 12:20` | `Sprint 08 (08.1–08.4)` | Construídas `Z06_BunkerMataAtlantica.tscn` (`BunkerKeypadLock`, `JaguarPredatorNPC`), `Z07_CatacumbasSecretas.tscn` (`CatacombTunnelPuzzle` 3 nichos + chave/lápide operários) e validação Z02->Z07->Z08 sem *soft-lock* (GUT 36/36 verdes). | Iniciar `09.1` (`Z08_LaboratorioHidreletrica`) após autorização do Mestre. |
+| `2026-12-07 12:32` | `Sprint 09 (09.1–09.4)` | Construída `Z08_LaboratorioHidreletrica.tscn` (fachada, `HydroCargoElevator`, jaulas rompidas, arquivos militares, `ExtractionPoint`) + finais/troféus por arquétipo no `SaveSystem` com GUT 38/38 verdes. | Iniciar `10.1` (`Fantasma Telecinético`) após autorização do Mestre. |

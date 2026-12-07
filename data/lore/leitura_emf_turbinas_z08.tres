@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"leitura_emf_turbinas_z08"
+title = "Registro EMF das Turbinas Ocultas"
+zone_id = &"Z08_LaboratorioHidreletrica"
+doc_type = 2
+year_label = "1986"
+body_text = "Leitura cruzada com o rádio VHF de Rafael e Bia: os picos eletromagnéticos do subsolo coincidem com os transformadores das câmaras criogênicas e corredores de contenção biológica."
+unlocks_flag = &"leo_scan_hidden_wiring"
+clue_points = 3

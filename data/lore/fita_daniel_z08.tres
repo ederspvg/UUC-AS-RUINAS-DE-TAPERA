@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"fita_daniel_z08"
+title = "Cartão SD de Daniel — Última Gravação"
+zone_id = &"Z08_LaboratorioHidreletrica"
+doc_type = 4
+year_label = "2026"
+body_text = "Cartão SD recuperado próximo aos tanques estilhaçados do Bio-Lab. A gravação final de Daniel mostra as jaulas rompidas de dentro para fora e revela a saída de emergência pela galeria de extração."
+unlocks_flag = &"clara_find_daniel_sd"
+clue_points = 3
