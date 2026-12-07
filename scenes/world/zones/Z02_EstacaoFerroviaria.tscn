@@ -1,0 +1,126 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/zones/Z02_EstacaoFerroviaria.gd" id="1_z02"]
+[ext_resource type="PackedScene" path="res://scenes/world/EnvironmentAlanWake.tscn" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/ferrovia/floor_rail_4x4.glb" id="4_floor"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/ferrovia/wall_brick_4x4.glb" id="5_wall"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/ferrovia/wall_doorway_4x4.glb" id="6_door"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/ferrovia/rail_track_4m.glb" id="7_track"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/ferrovia/cargo_wagon_sealed.glb" id="8_wagon"]
+[ext_resource type="Script" path="res://scripts/LorePickup3D.gd" id="9_lore_pick"]
+[ext_resource type="Resource" path="res://data/lore/manifesto_carga_s09.tres" id="10_manifesto"]
+[ext_resource type="Resource" path="res://data/lore/bilhete_operario_z02.tres" id="11_bilhete"]
+[ext_resource type="Script" path="res://scenes/world/generator/ZoneTransition.gd" id="12_trans"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(52, 0.4, 52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(52, 0.4, 52)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.6
+
+[node name="Z02_EstacaoFerroviaria" type="Node3D" node_paths=PackedStringArray("player", "environment_controller", "manifesto_pickup", "bilhete_pickup", "transition_to_hub", "transition_to_machines")]
+script = ExtResource("1_z02")
+player = NodePath("Player")
+environment_controller = NodePath("EnvironmentAlanWake")
+manifesto_pickup = NodePath("Pickups/ManifestoS09Pickup")
+bilhete_pickup = NodePath("Pickups/BilheteOperarioPickup")
+transition_to_hub = NodePath("Transitions/ToZ01Hub")
+transition_to_machines = NodePath("Transitions/ToZ03Machines")
+
+[node name="EnvironmentAlanWake" parent="." instance=ExtResource("2_env")]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="StationLayout" type="Node3D" parent="."]
+
+[node name="PlatformA" parent="StationLayout" instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="PlatformB" parent="StationLayout" instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="TicketOfficeWall" parent="StationLayout" instance=ExtResource("5_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+
+[node name="TicketOfficeDoor" parent="StationLayout" instance=ExtResource("6_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
+
+[node name="Track1" parent="StationLayout" instance=ExtResource("7_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Track2" parent="StationLayout" instance=ExtResource("7_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="Track3" parent="StationLayout" instance=ExtResource("7_track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -8)
+
+[node name="Wagon_CARGA_S09" parent="StationLayout" instance=ExtResource("8_wagon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+
+[node name="Wagon_PCH_TAPERA" parent="StationLayout" instance=ExtResource("8_wagon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -8)
+
+[node name="PassarelaElevada" parent="StationLayout" instance=ExtResource("4_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3.6, -2)
+
+[node name="ClockLabel3D" type="Label3D" parent="StationLayout"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.8, -5.7)
+text = "03:14"
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="ManifestoS09Pickup" type="Area3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 1, -4)
+script = ExtResource("9_lore_pick")
+document = ExtResource("10_manifesto")
+interaction_id = &"lore_manifesto_s09"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pickups/ManifestoS09Pickup"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="BilheteOperarioPickup" type="Area3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, -2)
+script = ExtResource("9_lore_pick")
+document = ExtResource("11_bilhete")
+interaction_id = &"lore_bilhete_z02"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pickups/BilheteOperarioPickup"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Transitions" type="Node3D" parent="."]
+
+[node name="ToZ01Hub" type="Area3D" parent="Transitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1, 6)
+script = ExtResource("12_trans")
+target_zone_id = &"Z01_CidadeSegura"
+target_spawn_id = &"spawn_from_serra"
+interaction_id = &"z02_to_z01"
+prompt_text = "Retornar para Vila Nova de Tapera (Z01) [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transitions/ToZ01Hub"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="ToZ03Machines" type="Area3D" parent="Transitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -14)
+script = ExtResource("12_trans")
+target_zone_id = &"Z03_CasasDeMaquinas"
+target_spawn_id = &"spawn_from_station"
+interaction_id = &"z02_to_z03"
+prompt_text = "Seguir para Casas de Máquinas (Z03) [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transitions/ToZ03Machines"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.1, 4)

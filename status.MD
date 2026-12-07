@@ -12,19 +12,19 @@
 ## 1. ESTADO ATUAL DA SESSÃO (PONTO DE RETOMADA)
 
 * **Versão do Escopo:** `v1.0` (`escopo-game.MD`)
-* **Sprint Ativo:** `Sprint 05 — Superfície de Tapera: Z02_EstacaoFerroviaria & Z03_CasasDeMaquinas`
-* **Sub-tarefa Atual:** `05.1 — Montar Z02_EstacaoFerroviaria (plataformas, passarela, neblina, vagões lacrados com manifestos secretos)`
-* **Status Geral:** `SPRINT 04 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 05`
-* **Último Commit no GitHub:** `feat(sprint-04): 6 texturas PBR, 4 kits modulares 4x4m, DungeonGraphGenerator BFS e ZoneRouter/ZoneTransition` (Tag `v0.4.0`)
-* **Status dos Testes GUT:** `PASS — 9 scripts, 25/25 testes (538 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
+* **Sprint Ativo:** `Sprint 06 — Subsolo Hídrico: Z04_GaleriasFluviais & Z05_GaleriasSubterraneas`
+* **Sub-tarefa Atual:** `06.1 — Construir Z04_GaleriasFluviais (shader de água turva, lentidão na água, válvulas de drenagem)`
+* **Status Geral:** `SPRINT 05 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 06`
+* **Último Commit no GitHub:** `feat(sprint-05): Z02_EstacaoFerroviaria, Z03_CasasDeMaquinas, puzzle de fusiveis e armadilhas Camada 1` (Tag `v0.5.0`)
+* **Status dos Testes GUT:** `PASS — 10 scripts, 28/28 testes (583 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
 * **Espaço Livre Estimado no SSD ("Hogwarts"):** `~56 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
 * **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0, Godot 4.7.2, FFmpeg 9.1 e Python 3.14.0 + numpy/pillow/scipy operacionais; git push requer execução fora do sandbox com http.sslBackend=openssl)`
 
 ### Próxima Ação Exata ao Acordar (Copiar/Executar)
-1. Confirmar autorização do Mestre para iniciar a **Sprint 05 (`05.1`)**.
-2. Montar `Z02_EstacaoFerroviaria` (plataformas, passarela, neblina, relógio parado às `03:14`, vagões `CARGA S-09` / `PCH-TAPERA` com manifestos fiéis a `lore.MD`).
-3. Montar `Z03_CasasDeMaquinas` (puzzle de fusíveis/energia) e armadilhas físicas da Camada 1 (pisos podres + ferragens cortantes).
-4. Atualizar `status.MD` marcando `05.1` como `[x]`.
+1. Confirmar autorização do Mestre para iniciar a **Sprint 06 (`06.1`)**.
+2. Construir `Z04_GaleriasFluviais` (shader de água turva compatível com `gl_compatibility`, lentidão ao andar alagado e válvulas de drenagem).
+3. Construir `Z05_GaleriasSubterraneas` integrada ao `DungeonGraphGenerator` + bolsões de gás/mofo (filtro/tosse).
+4. Atualizar `status.MD` marcando `06.1` como `[x]`.
 
 ---
 
@@ -64,10 +64,10 @@
 * [x] `04.4` Testes GUT (conectividade BFS/DFS garantida para múltiplas seeds + tempo < 500ms) + Commit & Push (`v0.4.0`)
 
 ### Sprint 05 — Superfície de Tapera: `Z02_EstacaoFerroviaria` & `Z03_CasasDeMaquinas`
-* [ ] `05.1` Montar `Z02_EstacaoFerroviaria` (plataformas, passarela, neblina, vagões lacrados com manifestos secretos)
-* [ ] `05.2` Montar `Z03_CasasDeMaquinas` (funicular/caldeiras, puzzle de fusíveis/energia)
-* [ ] `05.3` Implementar Camada 1 física: pisos podres com rangido + queda/sangramento e ferragens cortantes
-* [ ] `05.4` Testes GUT (puzzle elétrico destravando comportas + armadilha de piso podre) + Commit & Push (`v0.5.0`)
+* [x] `05.1` Montar `Z02_EstacaoFerroviaria` (plataformas, passarela, neblina, vagões lacrados com manifestos secretos)
+* [x] `05.2` Montar `Z03_CasasDeMaquinas` (funicular/caldeiras, puzzle de fusíveis/energia)
+* [x] `05.3` Implementar Camada 1 física: pisos podres com rangido + queda/sangramento e ferragens cortantes
+* [x] `05.4` Testes GUT (puzzle elétrico destravando comportas + armadilha de piso podre) + Commit & Push (`v0.5.0`)
 
 ### Sprint 06 — Subsolo Hídrico: `Z04_GaleriasFluviais` & `Z05_GaleriasSubterraneas`
 * [ ] `06.1` Construir `Z04_GaleriasFluviais` (shader de água turva, lentidão na água, válvulas de drenagem)
@@ -130,7 +130,7 @@
   ```bash
   godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
   ```
-* **Último Resultado GUT:** `PASS — 9 scripts, 25/25 testes, 538 asserts, 0 erros (1.607s)`
+* **Último Resultado GUT:** `PASS — 10 scripts, 28/28 testes, 583 asserts, 0 erros (1.94s)`
 * **Patches Registrados em `patch-update.MD`:** `3 (PATCH-001, PATCH-002, PATCH-003)`
 
 ---
@@ -139,8 +139,8 @@
 
 | Data/Hora | Sprint/Tarefa | Resumo do Que Foi Feito | Próximo Passo Deixado |
 | :--- | :--- | :--- | :--- |
-| `2026-12-07 00:51` | `Sprint 00 (00.1–00.5)` | Godot 4.7.2, Blender 5.3.0, FFmpeg 9.1, GUT 9.7.1, `tools/` + smoke test (`concrete_mold`, `ferrovia`, `clara_youtuber`, 11 `.ogg`) e GUT 4/4 verdes; registrados `PATCH-001` e `PATCH-002`. | Iniciar `01.1` (`EventBus.gd` + `StateMachine.gd` + `State.gd`) após autorização do Mestre. |
 | `2026-12-07 09:46` | `Sprint 01 (01.1–01.5)` | Implementados `EventBus`, `State`/`StateMachine`, `Player.tscn` (OTS `SpringArm3D`, FSM Idle/Walk/Sprint/Crouch, estamina e status fisiológicos), `FlashlightRig` + shader de cone volumétrico, Modo Ferramenta 1ª pessoa, `EnvironmentAlanWake.tscn` + `TaperaTestStage.tscn`, `PATCH-003` e GUT 11/11 verdes. | Iniciar `02.1` (`CharacterProfile.gd`, `ItemData.gd`, `LoreDocument.gd`) após autorização do Mestre. |
 | `2026-12-07 10:18` | `Sprint 02 (02.1–02.5)` | Criados `CharacterProfile`, `ItemData`, `LoreDocument`, 13 `.glb` via Blender 5.3.0, 11 itens + 9 perfis + manifesto S-09 `.tres`, `InventorySystem`, `CharacterSelectUI.tscn`, `TimeCycleManager` e `SaveSystem` (JSON) com GUT 17/17 verdes. | Iniciar `03.1` (`Z01_CidadeSegura`) após autorização do Mestre. |
 | `2026-12-07 10:39` | `Sprint 03 (03.1–03.4)` | Construídos `Interactable3D`, `Z01_CidadeSegura.tscn` (Base UUC, Armazém, Enfermaria, Saída Serra, 4 `HubNPC`s), `DialogueSystem` + 4 JSONs de lore, `SupplyShopSystem`, `UUCJournalUI.tscn` e GUT 22/22 verdes. | Iniciar `04.1` (`tools/gen_modules.py --kit all`) após autorização do Mestre. |
 | `2026-12-07 10:50` | `Sprint 04 (04.1–04.4)` | Geradas 18 texturas PBR e os 4 kits modulares (15 `.glb`) via Blender 5.3.0; implementados `ZoneDefinition`, `DungeonGraphGenerator` (BFS + deterioração + tempo < 500ms), `ZoneRouter` e `ZoneTransition` com GUT 25/25 verdes. | Iniciar `05.1` (`Z02_EstacaoFerroviaria`) após autorização do Mestre. |
+| `2026-12-07 10:59` | `Sprint 05 (05.1–05.4)` | Construídas `Z02_EstacaoFerroviaria.tscn` (03:14, vagões S-09/PCH-TAPERA), `Z03_CasasDeMaquinas.tscn` (`ElectricalFusePanel` destravando comportas Z04), `RottenFloorTrap` (rangido 0.8s + sangramento), `RustyIronHazard` e GUT 28/28 verdes. | Iniciar `06.1` (`Z04_GaleriasFluviais`) após autorização do Mestre. |

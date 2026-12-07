@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"planta_alta_tensao_z03"
+title = "Planta de Desvio de Alta Tensão (PCH-Tapera)"
+zone_id = &"Z03_CasasDeMaquinas"
+doc_type = 2
+year_label = "1974"
+body_text = "Diagrama técnico rasurado do Projeto Serra Negra. O ramal secundário de alta tensão desvia 85% da carga das caldeiras/turbinas para o fundo da mata fechada, alimentando cercas e câmaras subterrâneas."
+unlocks_flag = &"clue_ramal_alta_tensao_z03"
+clue_points = 2

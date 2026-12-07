@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"bilhete_operario_z02"
+title = "Bilhete Amassado da Bilheteria (1985)"
+zone_id = &"Z02_EstacaoFerroviaria"
+doc_type = 1
+year_label = "1985"
+body_text = "Turno da madrugada, 03:14. Os vagões CARGA S-09 e PCH-TAPERA ficaram parados no desvio norte de novo. O cheiro doce e podre atravessa o aço chumbado, e ninguém da estação tem autorização para chegar perto."
+unlocks_flag = &"clue_cheiro_vagoes_z02"
+clue_points = 1
