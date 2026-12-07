@@ -19,6 +19,7 @@ EventBus="*res://scenes/autoloads/EventBus.gd"
 TimeCycleManager="*res://scenes/autoloads/TimeCycleManager.gd"
 SaveSystem="*res://scenes/autoloads/SaveSystem.gd"
 ZoneRouter="*res://scenes/autoloads/ZoneRouter.gd"
+ThreatDirector="*res://scenes/autoloads/ThreatDirector.gd"
 
 [display]
 
