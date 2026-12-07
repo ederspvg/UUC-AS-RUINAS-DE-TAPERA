@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"registro_acesso_bunker_z06"
+title = "Registro de Controle de Acesso — Posto Serra Negra"
+zone_id = &"Z06_BunkerMataAtlantica"
+doc_type = 2
+year_label = "1986"
+body_text = "POSTO AVANÇADO MATA ATLÂNTICA — PROJETO SERRA NEGRA. Acesso inferior autorizado apenas para transferência das cargas da ferrovia às galerias funerárias (Z07) e ao elevador da PCH-Tapera. Senha padrão do setor: 1986."
+unlocks_flag = &"clue_acesso_subsolo_z06"
+clue_points = 2

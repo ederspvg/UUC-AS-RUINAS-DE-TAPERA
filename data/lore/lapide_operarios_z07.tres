@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"lapide_operarios_z07"
+title = "Inscrições na Cal — Nichos Clandestinos (1986)"
+zone_id = &"Z07_CatacumbasSecretas"
+doc_type = 1
+year_label = "1986"
+body_text = "Nomes de operários e pedreiros da ferrovia riscados na cal por unhas humanas, ao lado de marretas e lanternas quebradas. O túnel oculto atrás do terceiro nicho liga diretamente o ramal ferroviário à falsa usina hidrelétrica."
+unlocks_flag = &"clue_ligacao_ferrovia_lab_z07"
+clue_points = 3

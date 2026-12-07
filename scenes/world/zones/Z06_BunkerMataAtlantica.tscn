@@ -1,0 +1,147 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/zones/Z06_BunkerMataAtlantica.gd" id="1_z06"]
+[ext_resource type="PackedScene" path="res://scenes/world/EnvironmentAlanWake.tscn" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/mata/forest_ground_4x4.glb" id="4_ground"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/mata/tree_atlantic.glb" id="5_tree"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/mata/bunker_entrance_4x4.glb" id="6_bunker"]
+[ext_resource type="Script" path="res://scripts/systems/BunkerKeypadLock.gd" id="7_keypad"]
+[ext_resource type="Script" path="res://scripts/LorePickup3D.gd" id="8_lore_pick"]
+[ext_resource type="Resource" path="res://data/lore/registro_acesso_bunker_z06.tres" id="9_access_log"]
+[ext_resource type="Script" path="res://scripts/hazards/RottenFloorTrap.gd" id="10_pitfall"]
+[ext_resource type="Script" path="res://scenes/npcs/JaguarPredatorNPC.gd" id="11_jaguar"]
+[ext_resource type="Script" path="res://scenes/world/generator/ZoneTransition.gd" id="12_trans"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(60, 0.4, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(60, 0.4, 60)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pitfall"]
+size = Vector3(3.2, 1.2, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_support"]
+size = Vector3(3.4, 0.2, 3.4)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jaguar"]
+radius = 0.4
+height = 1.2
+
+[node name="Z06_BunkerMataAtlantica" type="Node3D" node_paths=PackedStringArray("player", "environment_controller", "bunker_lock", "access_log_pickup", "pitfall_trap", "jaguar_predator", "transition_to_subterranean", "transition_to_catacombs")]
+script = ExtResource("1_z06")
+player = NodePath("Player")
+environment_controller = NodePath("EnvironmentAlanWake")
+bunker_lock = NodePath("Bunker/BunkerKeypadLock")
+access_log_pickup = NodePath("Pickups/AccessLogPickup")
+pitfall_trap = NodePath("Hazards/PitfallTrap")
+jaguar_predator = NodePath("Threats/JaguarPredator")
+transition_to_subterranean = NodePath("Transitions/ToZ05Subterranean")
+transition_to_catacombs = NodePath("Transitions/ToZ07Catacombs")
+
+[node name="EnvironmentAlanWake" parent="." instance=ExtResource("2_env")]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="ForestTrail" type="Node3D" parent="."]
+
+[node name="TrailA" parent="ForestTrail" instance=ExtResource("4_ground")]
+
+[node name="TrailB" parent="ForestTrail" instance=ExtResource("4_ground")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="TreeA" parent="ForestTrail" instance=ExtResource("5_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -2)
+
+[node name="TreeB" parent="ForestTrail" instance=ExtResource("5_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -6)
+
+[node name="Bunker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="BunkerMesh" parent="Bunker" instance=ExtResource("6_bunker")]
+
+[node name="BunkerKeypadLock" type="Area3D" parent="Bunker"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.2, 2.2)
+script = ExtResource("7_keypad")
+interaction_id = &"z06_bunker_keypad"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bunker/BunkerKeypadLock"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="AccessLogPickup" type="Area3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -11)
+script = ExtResource("8_lore_pick")
+document = ExtResource("9_access_log")
+interaction_id = &"lore_bunker_log_z06"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pickups/AccessLogPickup"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Hazards" type="Node3D" parent="."]
+
+[node name="PitfallTrap" type="Area3D" parent="Hazards" node_paths=PackedStringArray("support_collider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -5)
+script = ExtResource("10_pitfall")
+support_collider = NodePath("SupportBody/CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/PitfallTrap"]
+shape = SubResource("BoxShape3D_pitfall")
+
+[node name="SupportBody" type="StaticBody3D" parent="Hazards/PitfallTrap"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/PitfallTrap/SupportBody"]
+shape = SubResource("BoxShape3D_support")
+
+[node name="Threats" type="Node3D" parent="."]
+
+[node name="JaguarPredator" type="CharacterBody3D" parent="Threats"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.1, -6)
+script = ExtResource("11_jaguar")
+patrol_points = Array[Vector3]([Vector3(8, 0.1, -6), Vector3(8, 0.1, 4)])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Threats/JaguarPredator"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_jaguar")
+
+[node name="Transitions" type="Node3D" parent="."]
+
+[node name="ToZ05Subterranean" type="Area3D" parent="Transitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 7)
+script = ExtResource("12_trans")
+target_zone_id = &"Z05_GaleriasSubterraneas"
+target_spawn_id = &"spawn_from_bunker"
+interaction_id = &"z06_to_z05"
+prompt_text = "Descer para Galerias Subterrâneas (Z05) [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transitions/ToZ05Subterranean"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="ToZ07Catacombs" type="Area3D" parent="Transitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -13.5)
+script = ExtResource("12_trans")
+target_zone_id = &"Z07_CatacumbasSecretas"
+target_spawn_id = &"spawn_from_bunker"
+required_flag = &"z06_bunker_unlocked"
+interaction_id = &"z06_to_z07"
+prompt_text = "Entrar nas Catacumbas Secretas (Z07) [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transitions/ToZ07Catacombs"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)

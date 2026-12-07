@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"chave_tunel_hidreletrica"
+display_name = "Chave Mestra do Túnel Profundo"
+description = "Chave pesada de latão recuperada junto às ferramentas dos operários nas Catacumbas Secretas (Z07)."
+category = 2
+stackable = false
+max_stack = 1
+weight = 0.4
+value_brl = 0
+effect_tag = &"key_hydro_tunnel"
+effect_power = 1.0
