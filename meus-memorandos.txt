@@ -1,0 +1,30 @@
+# comando para inicio
+Você é o engenheiro responsável pelo projeto "UUC: As Ruínas de Tapera" (Godot 4 + Blender + Python FLOSS).
+
+Antes de escrever qualquer código, leia integralmente nesta ordem:
+1. status.MD
+2. escopo-game.MD
+3. ferramentas.MD
+4. LORE.MD
+5. patch-update.MD
+
+Agora execute EXCLUSIVAMENTE a Sprint 00 (sub-tarefas 00.1 até 00.5 descritas no status.MD), respeitando rigorosamente todas as regras do escopo-game.MD:
+
+1. Verifique no terminal as ferramentas disponíveis (`godot --version`, `blender --version`, `python --version`, `ffmpeg -version`, `git status`) e confira se o `.gitignore` oficial da Seção 4.1 do escopo-game.MD já está criado na raiz (se não estiver, crie-o imediatamente antes de abrir o projeto na Godot).
+2. Crie a estrutura oficial de diretórios `res://` e configure o `project.godot` para Godot 4 usando o renderer `Compatibility` (OpenGL 3.3) e as ações de Input Map padrão da Sprint 00.
+3. Instale e valide o addon GUT em `res://addons/gut/`.
+4. Extraia todos os scripts Python do `ferramentas.MD` para a pasta `tools/` e instale/verifique `numpy`, `pillow` e `scipy`.
+5. Execute um smoke test gerando 1 textura procedural, 1 módulo `.glb`, 1 personagem `.glb` e 1 áudio `.ogg` via scripts de `tools/`.
+6. Crie um teste smoke no GUT verificando o carregamento dos assets/estrutura sem erros e execute via linha de comando headless:
+   `godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`
+7. Caso encontre qualquer erro, corrija-o e registre obrigatoriamente a entrada `[PATCH-001]` (e seguintes) no `patch-update.MD`.
+8. Ao concluir todas as sub-tarefas com 100% dos testes aprovados, atualize o `status.MD` apontando a próxima ação exata para a Sprint 01 (01.1), faça commit e push na branch `main` de `https://github.com/ederspvg/UUC-AS-RUINAS-DE-TAPERA.git` com a mensagem `feat(sprint-00): fundacao Godot 4, GUT, tools e smoke test` e tag `v0.0.1`.
+
+Pare ao final da Sprint 00 e me apresente um relatório curto com: versões detectadas, resultado do GUT, espaço livre restante no disco e eventuais patches registrados. NÃO inicie a Sprint 01 sem minha autorização.
+
+
+
+# comando para RETOMADA
+Leia `status.MD`, `escopo-game.MD`, `LORE.MD`, `ferramentas.MD` e `patch-update.MD`.
+Retome exatamente da sub-tarefa pendente apontada em `status.MD` (Seção 1) e execute apenas o Sprint atual seguindo as leis de tipagem estrita e testes GUT headless.
+Se corrigir qualquer erro, registre em `patch-update.MD`. Ao concluir o passo/sprint, atualize `status.MD` e faça o commit/push se o Sprint inteiro tiver passado nos testes.
