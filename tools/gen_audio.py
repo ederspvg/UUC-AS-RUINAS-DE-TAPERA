@@ -103,7 +103,19 @@ def gen_footstep(surface: str) -> np.ndarray:
         return (lowpass(noise, 550.0) + 0.5 * np.sin(2 * np.pi * 110.0 * t)) * env
     if surface == "water":
         return bandpass(noise, 500.0, 3200.0) * env
+    if surface == "metal":
+        ring = 0.45 * np.sin(2 * np.pi * 420.0 * t) + 0.30 * np.sin(2 * np.pi * 890.0 * t)
+        return (bandpass(noise, 900.0, 4200.0) + ring * np.exp(-t * 18.0)) * env
     return bandpass(noise, 700.0, 2800.0) * env
+
+
+def gen_radio_static() -> np.ndarray:
+    dur = 0.9
+    t = np.linspace(0, dur, int(SR * dur), endpoint=False)
+    rng = np.random.default_rng(108)
+    crackle = bandpass(rng.normal(0, 0.7, len(t)), 900.0, 3600.0)
+    squelch = 0.4 * np.sin(2 * np.pi * 1050.0 * t) * np.exp(-t * 28.0)
+    return crackle * (0.6 + 0.4 * np.sin(2 * np.pi * 14.0 * t)) + squelch
 
 
 def gen_cough() -> np.ndarray:
@@ -165,9 +177,11 @@ def main() -> None:
         "sfx/sfx_footstep_wood": gen_footstep("wood"),
         "sfx/sfx_footstep_water": gen_footstep("water"),
         "sfx/sfx_footstep_gravel": gen_footstep("gravel"),
+        "sfx/sfx_footstep_metal": gen_footstep("metal"),
         "sfx/sfx_cough": gen_cough(),
         "sfx/sfx_creak_floor": gen_creak_floor(),
         "sfx/sfx_camera_flash": gen_camera_flash(),
+        "sfx/sfx_radio_static": gen_radio_static(),
         "sfx/sfx_monster_growl": gen_monster_growl(),
         "sfx/sfx_heartbeat": gen_heartbeat(),
     }

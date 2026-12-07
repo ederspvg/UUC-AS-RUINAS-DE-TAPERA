@@ -20,6 +20,8 @@ TimeCycleManager="*res://scenes/autoloads/TimeCycleManager.gd"
 SaveSystem="*res://scenes/autoloads/SaveSystem.gd"
 ZoneRouter="*res://scenes/autoloads/ZoneRouter.gd"
 ThreatDirector="*res://scenes/autoloads/ThreatDirector.gd"
+SettingsManager="*res://scenes/autoloads/SettingsManager.gd"
+AudioDirector="*res://scenes/autoloads/AudioDirector.gd"
 
 [display]
 

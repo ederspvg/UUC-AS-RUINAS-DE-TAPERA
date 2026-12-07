@@ -12,19 +12,19 @@
 ## 1. ESTADO ATUAL DA SESSÃO (PONTO DE RETOMADA)
 
 * **Versão do Escopo:** `v1.0` (`escopo-game.MD`)
-* **Sprint Ativo:** `Sprint 11 — Áudio Algorítmico Completo, Atmosfera & Acessibilidade`
-* **Sub-tarefa Atual:** `11.1 — Gerar banco completo de áudio .ogg via tools/gen_audio.py`
-* **Status Geral:** `SPRINT 10 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 11`
-* **Último Commit no GitHub:** `feat(sprint-10): Camada Sobrenatural (Fantasma, Chupa-Cabra, Lobisomem Alfa) e Encontros Cooperativos UUC` (Tag `v0.10.0`)
-* **Status dos Testes GUT:** `PASS — 16 scripts, 41/41 testes (785 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
+* **Sprint Ativo:** `Sprint 12 — Regressão Total, Otimização Intel Iris Xe & Release v1.0`
+* **Sub-tarefa Atual:** `12.1 — Executar suíte completa GUT (unit + integration) em modo headless com 100% de aprovação`
+* **Status Geral:** `SPRINT 11 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 12 (FINAL)`
+* **Último Commit no GitHub:** `feat(sprint-11): 13 audios .ogg, AudioDirector 3D/adaptativo, SettingsManager e OptionsMenuUI` (Tag `v0.11.0`)
+* **Status dos Testes GUT:** `PASS — 17 scripts, 43/43 testes (820 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
 * **Espaço Livre Estimado no SSD ("Hogwarts"):** `~56 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
 * **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0, Godot 4.7.2, FFmpeg 9.1 e Python 3.14.0 + numpy/pillow/scipy operacionais; git push requer execução fora do sandbox com http.sslBackend=openssl)`
 
 ### Próxima Ação Exata ao Acordar (Copiar/Executar)
-1. Confirmar autorização do Mestre para iniciar a **Sprint 11 (`11.1`)**.
-2. Validar/gerar banco completo de áudio `.ogg` via `tools/gen_audio.py --all --out assets/audio`.
-3. Integrar áudio 3D espacializado ao `EventBus` + música adaptativa por tensão + menu de opções/acessibilidade (volume, escala 3D, sensibilidade, toggle *head-bob*, filtro de flash).
-4. Atualizar `status.MD` marcando `11.1` como `[x]`.
+1. Confirmar autorização do Mestre para iniciar a **Sprint 12 (`12.1`–`12.4`)**.
+2. Executar regressão completa GUT (`unit` + `integration`) + auditoria de orçamento/VRAM/render no perfil Intel Iris Xe (`Compatibility`) + preparar cena inicial e fluxo de entrada principal do projeto.
+3. Revisar `patch-update.MD` preparando notas de consolidação para `escopo-game-v2.MD`.
+4. Commit final + Tag `v1.0.0` no GitHub.
 
 ---
 
@@ -100,10 +100,10 @@
 * [x] `10.4` Testes GUT (FSM das entidades sobrenaturais + spawn de aliado diferente do ativo) + Commit & Push (`v0.10.0`)
 
 ### Sprint 11 — Áudio Algorítmico Completo, Atmosfera & Acessibilidade
-* [ ] `11.1` Gerar banco completo de áudio `.ogg` via `tools/gen_audio.py`
-* [ ] `11.2` Integrar áudio 3D espacializado ao `EventBus` + música adaptativa por tensão
-* [ ] `11.3` Implementar menu de opções/acessibilidade (volume, escala 3D, sensibilidade, toggle *head-bob*, filtro de flash)
-* [ ] `11.4` Testes GUT (carregamento dos recursos de áudio + persistência de configs) + Commit & Push (`v0.11.0`)
+* [x] `11.1` Gerar banco completo de áudio `.ogg` via `tools/gen_audio.py`
+* [x] `11.2` Integrar áudio 3D espacializado ao `EventBus` + música adaptativa por tensão
+* [x] `11.3` Implementar menu de opções/acessibilidade (volume, escala 3D, sensibilidade, toggle *head-bob*, filtro de flash)
+* [x] `11.4` Testes GUT (carregamento dos recursos de áudio + persistência de configs) + Commit & Push (`v0.11.0`)
 
 ### Sprint 12 — Regressão Total, Otimização Intel Iris Xe & Release v1.0
 * [ ] `12.1` Executar suíte completa GUT (`unit` + `integration`) em modo headless com 100% de aprovação
@@ -120,7 +120,7 @@
 | Texturas PBR `512x512` (6 presets) | `tools/gen_textures.py` | `[x] 18/18 PNGs (6 presets)` | `res://assets/textures/` |
 | Kits Modulares 4x4m (4 biomas) | `tools/gen_modules.py` | `[x] 15/15 .glb (4 kits)` | `res://assets/models/kits/` |
 | Personagens UUC + Criaturas (13 rigs) | `tools/gen_character.py` | `[x] 13/13 .glb gerados` | `res://assets/models/characters/` |
-| Trilhas e SFX Matemáticos (`.ogg`) | `tools/gen_audio.py` | `[x] 11/11 .ogg gerados` | `res://assets/audio/` |
+| Trilhas e SFX Matemáticos (`.ogg`) | `tools/gen_audio.py` | `[x] 13/13 .ogg gerados` | `res://assets/audio/` |
 
 ---
 
@@ -130,7 +130,7 @@
   ```bash
   godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
   ```
-* **Último Resultado GUT:** `PASS — 16 scripts, 41/41 testes, 785 asserts, 0 erros (0.901s)`
+* **Último Resultado GUT:** `PASS — 17 scripts, 43/43 testes, 820 asserts, 0 erros (3.1s)`
 * **Patches Registrados em `patch-update.MD`:** `4 (PATCH-001, PATCH-002, PATCH-003, PATCH-004)`
 
 ---
@@ -139,8 +139,8 @@
 
 | Data/Hora | Sprint/Tarefa | Resumo do Que Foi Feito | Próximo Passo Deixado |
 | :--- | :--- | :--- | :--- |
-| `2026-12-07 11:48` | `Sprint 06 (06.1–06.4)` | Construídas `Z04_GaleriasFluviais.tscn` (shader água turva, lentidão e `DrainageValve`), `Z05_GaleriasSubterraneas.tscn` (`DungeonGraphGenerator` + diário capataz), `ToxicGasPocket` (filtro de máscara + tosse sonora) e GUT 31/31 verdes. | Iniciar `07.1` (`ThreatDirector.gd`) após autorização do Mestre. |
 | `2026-12-07 12:08` | `Sprint 07 (07.1–07.4)` | Implementados `ThreatDirector` (FSM + árvore de decisão), `VisionCone3D`, `HearingRadius`, `ThreatActorBase` + FSM e 5 ameaças Camada 2 (`SecurityGuardNPC` + Rádio/Guarda Florestal, Ocupante, Cão Feral, Jacaré, Onça) com GUT 35/35 verdes. | Iniciar `08.1` (`Z06_BunkerMataAtlantica`) após autorização do Mestre. |
 | `2026-12-07 12:20` | `Sprint 08 (08.1–08.4)` | Construídas `Z06_BunkerMataAtlantica.tscn` (`BunkerKeypadLock`, `JaguarPredatorNPC`), `Z07_CatacumbasSecretas.tscn` (`CatacombTunnelPuzzle` 3 nichos + chave/lápide operários) e validação Z02->Z07->Z08 sem *soft-lock* (GUT 36/36 verdes). | Iniciar `09.1` (`Z08_LaboratorioHidreletrica`) após autorização do Mestre. |
 | `2026-12-07 12:32` | `Sprint 09 (09.1–09.4)` | Construída `Z08_LaboratorioHidreletrica.tscn` (fachada, `HydroCargoElevator`, jaulas rompidas, arquivos militares, `ExtractionPoint`) + finais/troféus por arquétipo no `SaveSystem` com GUT 38/38 verdes. | Iniciar `10.1` (`Fantasma Telecinético`) após autorização do Mestre. |
 | `2026-12-07 12:48` | `Sprint 10 (10.1–10.4)` | Implementadas 3 entidades Camada 3 (`TelekineticGhostNPC`, `ChupacabraNPC`, `WerewolfAlphaNPC`), `UUCAllyEncounterManager` + `UUCAllyNPC`, `PATCH-004` e GUT 41/41 verdes. | Iniciar `11.1` (`tools/gen_audio.py`) após autorização do Mestre. |
+| `2026-12-07 13:02` | `Sprint 11 (11.1–11.4)` | Gerados 13 `.ogg` via `gen_audio.py` + FFmpeg 9.1; implementados `AudioDirector` (SFX 3D + música adaptativa), `SettingsManager` e `OptionsMenuUI.tscn` (Iris Xe + acessibilidade) com GUT 43/43 verdes. | Iniciar `12.1` (Regressão Total, Intel Iris Xe & v1.0.0) após autorização do Mestre. |

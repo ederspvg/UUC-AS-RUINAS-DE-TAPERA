@@ -1,0 +1,127 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/OptionsMenuUI.gd" id="1_opts"]
+
+[node name="OptionsMenuUI" type="Control" node_paths=PackedStringArray("master_slider", "music_slider", "sfx_slider", "scale_slider", "sensitivity_slider", "head_bob_toggle", "flash_reduction_toggle", "status_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_opts")
+master_slider = NodePath("PanelContainer/VBox/MasterSlider")
+music_slider = NodePath("PanelContainer/VBox/MusicSlider")
+sfx_slider = NodePath("PanelContainer/VBox/SfxSlider")
+scale_slider = NodePath("PanelContainer/VBox/ScaleSlider")
+sensitivity_slider = NodePath("PanelContainer/VBox/SensitivitySlider")
+head_bob_toggle = NodePath("PanelContainer/VBox/HeadBobToggle")
+flash_reduction_toggle = NodePath("PanelContainer/VBox/FlashReductionToggle")
+status_label = NodePath("PanelContainer/VBox/StatusLabel")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -220.0
+offset_right = 260.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "OPÇÕES, PERFORMANCE & ACESSIBILIDADE"
+
+[node name="MasterLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "Volume Geral"
+
+[node name="MasterSlider" type="HSlider" parent="PanelContainer/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="MusicLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "Volume Música"
+
+[node name="MusicSlider" type="HSlider" parent="PanelContainer/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="SfxLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "Volume Efeitos (SFX 3D)"
+
+[node name="SfxSlider" type="HSlider" parent="PanelContainer/VBox"]
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="ScaleLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "Escala de Resolução 3D (Intel Iris Xe)"
+
+[node name="ScaleSlider" type="HSlider" parent="PanelContainer/VBox"]
+layout_mode = 2
+min_value = 0.5
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SensLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "Sensibilidade do Mouse"
+
+[node name="SensitivitySlider" type="HSlider" parent="PanelContainer/VBox"]
+layout_mode = 2
+min_value = 0.0005
+max_value = 0.01
+step = 0.0001
+value = 0.0022
+
+[node name="HeadBobToggle" type="CheckButton" parent="PanelContainer/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "Oscilação de Câmera (Head-Bob)"
+
+[node name="FlashReductionToggle" type="CheckButton" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "Redução de Flashes Luminosos (Acessibilidade)"
+
+[node name="ButtonsHBox" type="HBoxContainer" parent="PanelContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SaveButton" type="Button" parent="PanelContainer/VBox/ButtonsHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Salvar"
+
+[node name="ResetButton" type="Button" parent="PanelContainer/VBox/ButtonsHBox"]
+layout_mode = 2
+text = "Padrões"
+
+[node name="CloseButton" type="Button" parent="PanelContainer/VBox/ButtonsHBox"]
+layout_mode = 2
+text = "Fechar"
+
+[node name="StatusLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+
+[connection signal="pressed" from="PanelContainer/VBox/ButtonsHBox/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBox/ButtonsHBox/ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBox/ButtonsHBox/CloseButton" to="." method="_on_close_button_pressed"]

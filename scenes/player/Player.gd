@@ -43,6 +43,8 @@ enum ToolType {
 @export var first_person_fov: float = 55.0
 @export var binocular_fov: float = 36.0
 @export var camera_lerp_speed: float = 10.0
+@export var head_bob_enabled: bool = true
+@export var flash_reduction_enabled: bool = false
 
 @export_group("Estamina & Saúde")
 @export var max_stamina: float = 100.0
