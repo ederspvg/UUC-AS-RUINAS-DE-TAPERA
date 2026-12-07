@@ -169,6 +169,9 @@ func _on_sound_heard(origin: Vector3, _intensity: float, _source_tag: StringName
 func _on_flash_detected(origin: Vector3, _intensity: float) -> void:
 	if not is_threat_active:
 		return
+	var curr: StringName = get_current_state_name()
+	if curr == &"Chase" or curr == &"Flee" or curr == &"Stunned":
+		return
 	investigate_target = origin
-	if state_machine != null and get_current_state_name() != &"Chase" and state_machine.has_state(&"Investigate"):
+	if state_machine != null and state_machine.has_state(&"Investigate"):
 		state_machine.transition_to(&"Investigate")

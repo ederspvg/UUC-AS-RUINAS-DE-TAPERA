@@ -176,6 +176,28 @@ func evaluate_spawn_profile(
 	return threats
 
 
+func create_threat_instance(threat_id: StringName) -> ThreatActorBase:
+	match threat_id:
+		&"vigia":
+			return SecurityGuardNPC.new()
+		&"ocupante_hostil":
+			return HostileSquatterNPC.new()
+		&"cao_feral":
+			return FeralDogNPC.new()
+		&"jacare":
+			return GiantCaimanNPC.new()
+		&"onca":
+			return JaguarPredatorNPC.new()
+		&"fantasma":
+			return TelekineticGhostNPC.new()
+		&"chupa_cabra":
+			return ChupacabraNPC.new()
+		&"lobisomem_alfa":
+			return WerewolfAlphaNPC.new()
+		_:
+			return null
+
+
 func _on_noise_emitted(_origin: Vector3, _radius: float, intensity: float, _source_tag: StringName) -> void:
 	register_stimulus(intensity, 0.0)
 

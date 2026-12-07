@@ -137,6 +137,11 @@ func use_item(item_id: StringName, player: Player = null, flashlight: Flashlight
 				player.set_status(&"coughing", false)
 				player.set_status(&"intoxicated", false)
 				applied = true
+		&"flare":
+			if player != null:
+				EventBus.noise_emitted.emit(player.global_position, target_item.effect_power, 0.8, &"flare_ignited")
+				EventBus.light_exposure_changed.emit(player.global_position, 1.0)
+				applied = true
 		_:
 			applied = true
 

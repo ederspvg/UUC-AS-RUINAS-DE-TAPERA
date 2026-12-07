@@ -16,6 +16,7 @@
 | `PATCH-001` | `2026-12-07` | `Sprint 00` | `Blender/Tools` | `ReferenceError` de `Material` removido após `reset_scene()` em `tools/gen_modules.py` + guarda `use_nodes` | `Aplicado` |
 | `PATCH-002` | `2026-12-07` | `Sprint 00` | `Áudio/Textura` | `ValueError` em `tools/gen_audio.py` ao passar vetor LFO como `cutoff` escalar no filtro `butter` | `Aplicado` |
 | `PATCH-003` | `2026-12-07` | `Sprint 01` | `GDScript` | Polling de `inspect_camera` no `_physics_process` de `Player.gd` sobrescrevia `set_first_person_mode()` + timing de `Input.action_press` no teste GUT | `Aplicado` |
+| `PATCH-004` | `2026-12-07` | `Sprint 10` | `GDScript` | `_on_flash_detected` em `ThreatActorBase.gd` sobrescrevia estado `Flee` do `ChupacabraNPC` ao usar sinalizador + `await physics_frame` em `RigidBody3D` | `Aplicado` |
 
 ---
 
@@ -199,6 +200,48 @@
 
 #### 5. Regra Preventiva para `escopo-game-v2.MD`
 * Ações de toggle/hold que também possuam API pública (`set_first_person_mode`, `set_enabled`) devem ser tratadas via eventos em `_unhandled_input()` em vez de polling contínuo em `_physics_process()`, evitando conflito entre input do usuário, cutscenes e testes GUT.
+
+---
+
+### [PATCH-004] Luz do sinalizador sobrescrevendo estado `Flee` em `ThreatActorBase.gd`
+* **Data/Hora:** 2026-12-07 12:44
+* **Sprint / Sub-tarefa:** Sprint 10 — 10.4 (Testes GUT)
+* **Categoria:** `GDScript`
+* **Commit Relacionado:** `pendente até fim do sprint`
+
+#### 1. Sintoma Observado
+* Em `test_sprint10_supernatural_and_allies.gd`:
+  * `test_chupacabra_flee_from_flare_and_werewolf_blood_and_sound_hunt`: `ChupacabraNPC` terminava em `&"Investigate"` em vez de `&"Flee"` após usar o sinalizador (`flare`).
+  * `test_telekinetic_ghost_lights_rigidbody_and_flash_stun`: `prop.linear_velocity` ainda era `0.0` no mesmo frame síncrono de `apply_central_impulse()`.
+
+#### 2. Causa Raiz
+* Ao usar `flare`, `InventorySystem.gd` emitia `EventBus.noise_emitted(&"flare_ignited")` (que colocava o Chupa-Cabra em `&"Flee"`) e logo em seguida emitia `EventBus.light_exposure_changed`. `ThreatActorBase._on_flash_detected()` só checava `!= &"Chase"`, sobrescrevendo `&"Flee"` para `&"Investigate"`.
+* Em Godot 4, `RigidBody3D.apply_central_impulse()` integra `linear_velocity` no próximo tick de física (`physics_frame`) e requer `CollisionShape3D`.
+
+#### 3. Correção Aplicada (Arquivos & Scripts)
+* **Arquivos modificados:**
+  * `res://scenes/npcs/ThreatActorBase.gd`
+  * `res://scenes/npcs/TelekineticGhostNPC.gd`
+  * `res://tests/integration/test_sprint10_supernatural_and_allies.gd`
+* **Resumo técnico / Trecho corrigido:**
+  ```gdscript
+  func _on_flash_detected(origin: Vector3, _intensity: float) -> void:
+  	if not is_threat_active:
+  		return
+  	var curr: StringName = get_current_state_name()
+  	if curr == &"Chase" or curr == &"Flee" or curr == &"Stunned":
+  		return
+  	investigate_target = origin
+  	if state_machine != null and state_machine.has_state(&"Investigate"):
+  		state_machine.transition_to(&"Investigate")
+  ```
+
+#### 4. Validação Pós-Correção
+* **Comando executado:** `Godot_v4.7.2-stable_win64_console.exe --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`
+* **Resultado:** `PASS (16 scripts, 41/41 testes verdes, 785 asserts, 0.901s)`
+
+#### 5. Regra Preventiva para `escopo-game-v2.MD`
+* Reações sensoriais secundárias (`_on_flash_detected`, `_on_sound_heard`) na FSM de IA nunca devem interromper estados de prioridade superior (`Chase`, `Flee`, `Stunned`). Para testes de `RigidBody3D` no GUT, sempre incluir `CollisionShape3D` e aguardar `physics_frame`.
 
 ---
 
