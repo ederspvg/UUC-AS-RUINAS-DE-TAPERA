@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+[ext_resource type="Resource" path="res://data/items/dslr_camera.tres" id="2_dslr"]
+[ext_resource type="Resource" path="res://data/items/directional_mic.tres" id="3_mic"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"clara_youtuber"
+slot_index = 1
+codename = "Clara \"Pixel\" Mendes"
+full_name = "Clara Mendes"
+archetype = "A YouTuber Urbex"
+bio = "26 anos, São Paulo (Capital). Criadora do canal underground Sinal Perdido (48 mil inscritos). Diz ao UUC que veio gravar uma série de 3 episódios em Tapera para pagar dívidas de equipamento."
+secret_motivation = "Seu primo e antigo editor, Daniel, desapareceu há 8 meses durante uma live interrompida na Estação de Tapera. No último frame do vídeo corrompido aparece um vagão lacrado com o símbolo de uma hidrelétrica riscado em vermelho."
+is_playable_unlocked = true
+model_scene_path = "res://assets/models/characters/clara_youtuber.glb"
+mesh_config = {
+"backpack": true,
+"coat": false,
+"scale": 0.96
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([ExtResource("2_dslr"), ExtResource("3_mic")])
+stats = {
+"carry_slots": 6,
+"sanity_res": 1.0,
+"stamina": 105.0,
+"stealth": 1.15
+}
+passive_skill = "Olho de Montagem"
+passive_skill_desc = "Flash tático da DSLR revela distorções espectrais e atordoa brevemente ameaças sensíveis à luz, porém gera pico de alerta."
+personal_quest_flags = Array[StringName]([&"clara_photo_5_landmarks", &"clara_find_daniel_sd"])
+npc_dialogue_set = "res://data/lore/npc_clara.json"

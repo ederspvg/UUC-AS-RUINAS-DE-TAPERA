@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+[ext_resource type="Resource" path="res://data/items/shotgun_cal20.tres" id="2_shotgun"]
+[ext_resource type="Resource" path="res://data/items/tracking_kit.tres" id="3_track"]
+[ext_resource type="Resource" path="res://data/items/flare.tres" id="4_flare"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"sebastiao_cacador"
+slot_index = 2
+codename = "Sebastião \"Tião\" Braga"
+full_name = "Sebastião Braga"
+archetype = "O Caçador Veterano"
+bio = "54 anos, Vale do Ribeira (SP). Ex-mateiro e guia de Mata Atlântica. Carrega três cicatrizes profundas no ombro esquerdo de uma emboscada há 4 anos perto de Tapera."
+secret_motivation = "Veio provar que não enlouqueceu e abater a criatura bípede que o atacou — até descobrir que sua presa é fruto de experimentos militares e que chumbo comum só a enfurece."
+is_playable_unlocked = true
+model_scene_path = "res://assets/models/characters/sebastiao_cacador.glb"
+mesh_config = {
+"backpack": true,
+"coat": true,
+"scale": 1.05
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([ExtResource("2_shotgun"), ExtResource("3_track"), ExtResource("4_flare")])
+stats = {
+"carry_slots": 7,
+"sanity_res": 1.15,
+"stamina": 110.0,
+"stealth": 0.9
+}
+passive_skill = "Faro de Mateiro"
+passive_skill_desc = "O Kit de Rastreamento destaca pegadas frescas e rastros de sangue na lama e na neblina; resistência física superior."
+personal_quest_flags = Array[StringName]([&"tiao_inspect_broken_cages", &"tiao_find_metal_tag"])
+npc_dialogue_set = "res://data/lore/npc_sebastiao.json"

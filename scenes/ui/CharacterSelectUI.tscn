@@ -1,0 +1,111 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/CharacterSelectUI.gd" id="1_char_ui"]
+
+[node name="CharacterSelectUI" type="Control" node_paths=PackedStringArray("list_container", "codename_label", "archetype_label", "status_badge_label", "bio_label", "passive_label", "stats_label", "items_label", "confirm_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_char_ui")
+list_container = NodePath("MarginContainer/MainSplit/RosterPanel/RosterVBox/RosterScroll/RosterList")
+codename_label = NodePath("MarginContainer/MainSplit/DossierPanel/DossierVBox/CodenameLabel")
+archetype_label = NodePath("MarginContainer/MainSplit/DossierPanel/DossierVBox/ArchetypeLabel")
+status_badge_label = NodePath("MarginContainer/MainSplit/DossierPanel/DossierVBox/StatusBadgeLabel")
+bio_label = NodePath("MarginContainer/MainSplit/DossierPanel/DossierVBox/BioLabel")
+passive_label = NodePath("MarginContainer/MainSplit/DossierPanel/DossierVBox/PassiveLabel")
+stats_label = NodePath("MarginContainer/MainSplit/DossierPanel/DossierVBox/StatsLabel")
+items_label = NodePath("MarginContainer/MainSplit/DossierPanel/DossierVBox/ItemsLabel")
+confirm_button = NodePath("MarginContainer/MainSplit/DossierPanel/DossierVBox/ConfirmButton")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.066, 0.09, 0.125, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="MainSplit" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="RosterPanel" type="PanelContainer" parent="MarginContainer/MainSplit"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RosterVBox" type="VBoxContainer" parent="MarginContainer/MainSplit/RosterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderLabel" type="Label" parent="MarginContainer/MainSplit/RosterPanel/RosterVBox"]
+layout_mode = 2
+text = "URBEX UNDERGROUND CLUB — DOSSIÊS"
+
+[node name="RosterScroll" type="ScrollContainer" parent="MarginContainer/MainSplit/RosterPanel/RosterVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RosterList" type="VBoxContainer" parent="MarginContainer/MainSplit/RosterPanel/RosterVBox/RosterScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="DossierPanel" type="PanelContainer" parent="MarginContainer/MainSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DossierVBox" type="VBoxContainer" parent="MarginContainer/MainSplit/DossierPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CodenameLabel" type="Label" parent="MarginContainer/MainSplit/DossierPanel/DossierVBox"]
+layout_mode = 2
+text = "01 — Clara \"Pixel\" Mendes"
+
+[node name="ArchetypeLabel" type="Label" parent="MarginContainer/MainSplit/DossierPanel/DossierVBox"]
+layout_mode = 2
+text = "A YouTuber Urbex"
+
+[node name="StatusBadgeLabel" type="Label" parent="MarginContainer/MainSplit/DossierPanel/DossierVBox"]
+layout_mode = 2
+text = "PILOTO UUC LIBERADO"
+
+[node name="BioLabel" type="Label" parent="MarginContainer/MainSplit/DossierPanel/DossierVBox"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="PassiveLabel" type="Label" parent="MarginContainer/MainSplit/DossierPanel/DossierVBox"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="StatsLabel" type="Label" parent="MarginContainer/MainSplit/DossierPanel/DossierVBox"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="ItemsLabel" type="Label" parent="MarginContainer/MainSplit/DossierPanel/DossierVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/MainSplit/DossierPanel/DossierVBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "INICIAR INCURSÃO"

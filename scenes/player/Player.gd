@@ -20,6 +20,7 @@ enum ToolType {
 @export var visual_root: Node3D = null
 @export var flashlight_rig: FlashlightRig = null
 @export var tool_raycast: RayCast3D = null
+@export var inventory: InventorySystem = null
 
 @export_group("Movimento")
 @export var walk_speed: float = 3.2

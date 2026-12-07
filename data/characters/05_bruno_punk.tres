@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"bruno_punk"
+slot_index = 5
+codename = "Bruno \"Ferrugem\" Souza"
+full_name = "Bruno Souza"
+archetype = "O Punk Rebelde"
+bio = "Punk de 23 anos do ABC Paulista; invadiu Tapera com um pé-de-cabra após sua paixão — uma fotógrafa do UUC — sumir dentro das galerias fluviais."
+secret_motivation = "Slot expansível v1 — busca resgatar pistas da fotógrafa desaparecida em Z04."
+is_playable_unlocked = false
+model_scene_path = "res://assets/models/characters/bruno_punk.glb"
+mesh_config = {
+"backpack": false,
+"coat": false,
+"scale": 1.01
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([])
+stats = {
+"carry_slots": 6,
+"sanity_res": 0.95,
+"stamina": 115.0,
+"stealth": 1.0
+}
+passive_skill = "Pé-de-Cabra Urbano"
+passive_skill_desc = "Força trancas enferrujadas com maior rapidez ao custo de ruído moderado."
+personal_quest_flags = Array[StringName]([])
+npc_dialogue_set = "res://data/lore/npc_bruno.json"

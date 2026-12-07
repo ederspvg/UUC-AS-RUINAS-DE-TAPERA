@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"joaquim_ferrovia"
+slot_index = 7
+codename = "Seu Joaquim Ferreira"
+full_name = "Joaquim Ferreira"
+archetype = "O Ex-Ferroviário"
+bio = "Ex-maquinista de 68 anos que ainda guarda chaves mestras da estação e sente culpa por ter conduzido dois vagões lacrados em 1985 sem perguntar o que havia dentro."
+secret_motivation = "Slot expansível v1 — carrega remorso pelo transporte noturno de Carga S-09."
+is_playable_unlocked = false
+model_scene_path = "res://assets/models/characters/joaquim_ferrovia.glb"
+mesh_config = {
+"backpack": false,
+"coat": true,
+"scale": 1.02
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([])
+stats = {
+"carry_slots": 6,
+"sanity_res": 1.15,
+"stamina": 85.0,
+"stealth": 1.05
+}
+passive_skill = "Chaves Mestras do Ramal"
+passive_skill_desc = "Conhece atalhos de manutenção entre a Estação Ferroviária e as Casas de Máquinas."
+personal_quest_flags = Array[StringName]([])
+npc_dialogue_set = "res://data/lore/npc_joaquim.json"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"manifesto_carga_s09"
+title = "Manifesto de Carga S-09 / PCH-TAPERA"
+zone_id = &"Z02_EstacaoFerroviaria"
+doc_type = 0
+year_label = "1985"
+body_text = "GUIA DE REMESSA NOTURNA — RAMAL TAPERA (DESATIVADO). Vagão lacrado CARGA S-09 / PCH-TAPERA. Conteúdo: carne viva / espécimes - Classe IV. Destino comercial: NULO. Proibida abertura pela equipe civil da estação."
+unlocks_flag = &"clue_vagao_s09_lido"
+clue_points = 2

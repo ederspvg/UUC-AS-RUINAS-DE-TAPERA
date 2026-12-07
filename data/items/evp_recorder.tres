@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"evp_recorder"
+display_name = "Gravador EVP"
+description = "Gravador analógico para registrar fenômenos de voz eletrônica nas ruínas."
+category = 0
+stackable = false
+max_stack = 1
+weight = 0.4
+value_brl = 0
+effect_tag = &"evp_record"
+effect_power = 1.0

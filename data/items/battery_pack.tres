@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"battery_pack"
+display_name = "Pilha Alcalina / Bateria"
+description = "Recarrega 50% da bateria da lanterna e equipamentos eletrônicos."
+category = 1
+stackable = true
+max_stack = 6
+weight = 0.2
+value_brl = 20
+effect_tag = &"battery"
+effect_power = 50.0

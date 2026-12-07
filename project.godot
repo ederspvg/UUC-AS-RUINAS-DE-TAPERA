@@ -16,6 +16,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 EventBus="*res://scenes/autoloads/EventBus.gd"
+TimeCycleManager="*res://scenes/autoloads/TimeCycleManager.gd"
+SaveSystem="*res://scenes/autoloads/SaveSystem.gd"
 
 [display]
 

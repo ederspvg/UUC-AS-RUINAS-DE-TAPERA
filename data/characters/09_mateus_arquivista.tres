@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"mateus_arquivista"
+slot_index = 9
+codename = "Mateus \"Prata\" Alves"
+full_name = "Mateus Alves"
+archetype = "O Arquivista Analógico do UUC"
+bio = "Moderador anônimo e arquivista do UUC; suspeita que alguém dentro do próprio governo ainda usa o clube para testar quem consegue chegar vivo à Hidrelétrica."
+secret_motivation = "Slot expansível v1 — cruza os dossiês vazados de 1969–1986."
+is_playable_unlocked = false
+model_scene_path = "res://assets/models/characters/mateus_arquivista.glb"
+mesh_config = {
+"backpack": false,
+"coat": true,
+"scale": 0.99
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([])
+stats = {
+"carry_slots": 7,
+"sanity_res": 1.3,
+"stamina": 92.0,
+"stealth": 1.1
+}
+passive_skill = "Catalogação Criptografada"
+passive_skill_desc = "Extrai pistas adicionais de manifestos rasgados e arquivos militares."
+personal_quest_flags = Array[StringName]([])
+npc_dialogue_set = "res://data/lore/npc_mateus.json"

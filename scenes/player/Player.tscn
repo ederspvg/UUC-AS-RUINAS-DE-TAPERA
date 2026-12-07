@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/characters/clara_youtuber.glb" id="7_model"]
 [ext_resource type="Script" path="res://scenes/player/FlashlightRig.gd" id="8_flashlight"]
 [ext_resource type="Shader" path="res://assets/shaders/flashlight_cone.gdshader" id="9_cone_shader"]
+[ext_resource type="Script" path="res://scenes/player/InventorySystem.gd" id="10_inventory"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
 radius = 0.35
@@ -37,7 +38,7 @@ shader_parameter/cone_length = 14.0
 shader_parameter/dust_speed = 0.35
 shader_parameter/dust_amount = 0.25
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("state_machine", "camera_pivot", "spring_arm", "camera", "standing_collision", "crouching_collision", "visual_root", "flashlight_rig", "tool_raycast")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("state_machine", "camera_pivot", "spring_arm", "camera", "standing_collision", "crouching_collision", "visual_root", "flashlight_rig", "tool_raycast", "inventory")]
 script = ExtResource("1_player")
 state_machine = NodePath("StateMachine")
 camera_pivot = NodePath("CameraPivot")
@@ -48,6 +49,7 @@ crouching_collision = NodePath("CrouchingCollision")
 visual_root = NodePath("VisualRoot")
 flashlight_rig = NodePath("CameraPivot/FlashlightRig")
 tool_raycast = NodePath("CameraPivot/SpringArm3D/Camera3D/ToolRayCast")
+inventory = NodePath("InventorySystem")
 
 [node name="StandingCollision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -117,3 +119,6 @@ script = ExtResource("5_sprint")
 
 [node name="Crouch" type="Node" parent="StateMachine"]
 script = ExtResource("6_crouch")
+
+[node name="InventorySystem" type="Node" parent="."]
+script = ExtResource("10_inventory")

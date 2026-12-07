@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"directional_mic"
+display_name = "Microfone Direcional"
+description = "Capta ruídos sutis através de paredes e corredores escuros."
+category = 0
+stackable = false
+max_stack = 1
+weight = 0.7
+value_brl = 0
+effect_tag = &"listen_wall"
+effect_power = 1.0

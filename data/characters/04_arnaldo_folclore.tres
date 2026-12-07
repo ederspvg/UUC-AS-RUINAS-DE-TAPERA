@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"arnaldo_folclore"
+slot_index = 4
+codename = "Prof. Arnaldo Viana"
+full_name = "Arnaldo Viana"
+archetype = "O Folclorista"
+bio = "Historiador aposentado de 62 anos; estuda há décadas o cruzamento entre mitos tupis da Serra do Mar e o desaparecimento de operários em 1986."
+secret_motivation = "Slot expansível v1 — investiga as raízes pré-coloniais de 'A Pedra que Respira' e os nichos clandestinos de 1986."
+is_playable_unlocked = false
+model_scene_path = "res://assets/models/characters/arnaldo_folclore.glb"
+mesh_config = {
+"backpack": false,
+"coat": true,
+"scale": 0.98
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([])
+stats = {
+"carry_slots": 5,
+"sanity_res": 1.35,
+"stamina": 88.0,
+"stealth": 1.0
+}
+passive_skill = "Arquivo Oral da Serra"
+passive_skill_desc = "Decifra inscrições antigas e referências históricas sem penalidade de sanidade."
+personal_quest_flags = Array[StringName]([])
+npc_dialogue_set = "res://data/lore/npc_arnaldo.json"

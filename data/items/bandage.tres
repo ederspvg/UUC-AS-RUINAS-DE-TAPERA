@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"bandage"
+display_name = "Curativo Estéril"
+description = "Estanca sangramento causado por ferragens e recupera 30 pontos de saúde."
+category = 1
+stackable = true
+max_stack = 5
+weight = 0.15
+value_brl = 25
+effect_tag = &"heal"
+effect_power = 30.0

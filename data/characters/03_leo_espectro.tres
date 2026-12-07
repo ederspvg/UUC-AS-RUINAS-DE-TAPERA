@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+[ext_resource type="Resource" path="res://data/items/emf_meter.tres" id="2_emf"]
+[ext_resource type="Resource" path="res://data/items/evp_recorder.tres" id="3_evp"]
+[ext_resource type="Resource" path="res://data/items/uv_flashlight.tres" id="4_uv"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"leo_espectro"
+slot_index = 3
+codename = "Léo Tavares"
+full_name = "Léo Tavares"
+archetype = "Os \"Irmãos Sobrenaturais\" (Líder de Campo)"
+bio = "24 anos, Santos (SP). Entra sozinho nas passagens estreitas enquanto seus irmãos Rafael (27, rádio/eletrônica) e Bia (21, arquivos) dão suporte remoto da van na Vila Nova de Tapera."
+secret_motivation = "Esperava fantasmas clássicos, mas seus sensores reagem violentamente aos campos eletromagnéticos das turbinas ocultas e a mutações do Projeto Serra Negra."
+is_playable_unlocked = true
+model_scene_path = "res://assets/models/characters/leo_espectro.glb"
+mesh_config = {
+"backpack": true,
+"coat": false,
+"scale": 1.0
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([ExtResource("2_emf"), ExtResource("3_evp"), ExtResource("4_uv")])
+stats = {
+"carry_slots": 6,
+"sanity_res": 1.25,
+"stamina": 100.0,
+"stealth": 1.05
+}
+passive_skill = "Suporte VHF (Rafael & Bia)"
+passive_skill_desc = "Medidor EMF detecta proximidade espectral e fiação oculta do laboratório; contato de rádio intermitente com a van até o subsolo profundo."
+personal_quest_flags = Array[StringName]([&"leo_scan_hidden_wiring", &"leo_record_catacombs_evp"])
+npc_dialogue_set = "res://data/lore/npc_leo.json"

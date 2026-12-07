@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"camila_biologa"
+slot_index = 8
+codename = "Dra. Camila Nogueira"
+full_name = "Camila Nogueira"
+archetype = "A Bióloga de Campo"
+bio = "Bióloga de campo investigando anomalias genéticas na fauna do Vale do Ribeira/Serra do Mar."
+secret_motivation = "Slot expansível v1 — analisa amostras de mofo negro, jacarés anômalos e toxinas do Projeto Serra Negra."
+is_playable_unlocked = false
+model_scene_path = "res://assets/models/characters/camila_biologa.glb"
+mesh_config = {
+"backpack": true,
+"coat": true,
+"scale": 0.96
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([])
+stats = {
+"carry_slots": 6,
+"sanity_res": 1.2,
+"stamina": 95.0,
+"stealth": 1.05
+}
+passive_skill = "Tolerância Bioquímica"
+passive_skill_desc = "Reduz consumo de filtros de máscara e dano por intoxicação em zonas de mofo."
+personal_quest_flags = Array[StringName]([])
+npc_dialogue_set = "res://data/lore/npc_camila.json"

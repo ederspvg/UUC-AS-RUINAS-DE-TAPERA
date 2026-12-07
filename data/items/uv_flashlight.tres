@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"uv_flashlight"
+display_name = "Lanterna UV"
+description = "Revela manchas biológicas e marcações invisíveis sob luz ultravioleta."
+category = 0
+stackable = false
+max_stack = 1
+weight = 0.45
+value_brl = 0
+effect_tag = &"uv_light"
+effect_power = 1.0

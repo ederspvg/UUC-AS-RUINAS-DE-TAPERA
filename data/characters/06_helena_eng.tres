@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CharacterProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/CharacterProfile.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"helena_eng"
+slot_index = 6
+codename = "Eng. Helena Costa"
+full_name = "Helena Costa"
+archetype = "A Espeleóloga / Engenheira Estrutural"
+bio = "Espeleóloga e engenheira estrutural contratada no passado para vistoriar barragens da região; desconfiou dos mapas oficiais adulterados."
+secret_motivation = "Slot expansível v1 — identifica falhas estruturais e dutos ocultos da falsa hidrelétrica."
+is_playable_unlocked = false
+model_scene_path = "res://assets/models/characters/helena_eng.glb"
+mesh_config = {
+"backpack": true,
+"coat": false,
+"scale": 0.97
+}
+starting_items = Array[Resource("res://scripts/resources/ItemData.gd")]([])
+stats = {
+"carry_slots": 7,
+"sanity_res": 1.1,
+"stamina": 105.0,
+"stealth": 1.0
+}
+passive_skill = "Leitura Estrutural"
+passive_skill_desc = "Detecta pisos podres e risco de desabamento com antecedência."
+personal_quest_flags = Array[StringName]([])
+npc_dialogue_set = "res://data/lore/npc_helena.json"

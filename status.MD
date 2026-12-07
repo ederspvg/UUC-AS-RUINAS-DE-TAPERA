@@ -12,19 +12,19 @@
 ## 1. ESTADO ATUAL DA SESSÃO (PONTO DE RETOMADA)
 
 * **Versão do Escopo:** `v1.0` (`escopo-game.MD`)
-* **Sprint Ativo:** `Sprint 02 — Sistema de Personagens (9 Perfis), Inventário & Ciclo Dia/Noite`
-* **Sub-tarefa Atual:** `02.1 — Criar Resources CharacterProfile.gd, ItemData.gd, LoreDocument.gd`
-* **Status Geral:** `SPRINT 01 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 02`
-* **Último Commit no GitHub:** `feat(sprint-01): controlador OTS, modo ferramenta, lanterna volumetrica e atmosfera Alan Wake` (Tag `v0.1.0`)
-* **Status dos Testes GUT:** `PASS — 3 scripts, 11/11 testes (125 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
-* **Espaço Livre Estimado no SSD ("Hogwarts"):** `~57 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
-* **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0, Godot 4.7.2, FFmpeg 9.1 e Python 3.11.9 operacionais; git push requer execução fora do sandbox com http.sslBackend=openssl)`
+* **Sprint Ativo:** `Sprint 03 — Z01_CidadeSegura (Hub) & Sistema de Pistas/NPCs`
+* **Sub-tarefa Atual:** `03.1 — Construir cena Z01_CidadeSegura (Base UUC, Armazém, Enfermaria, Saída para a Serra)`
+* **Status Geral:** `SPRINT 02 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 03`
+* **Último Commit no GitHub:** `feat(sprint-02): resources UUC, 13 modelos .glb, inventario, selecao de personagem, ciclo dia/noite e save JSON` (Tag `v0.2.0`)
+* **Status dos Testes GUT:** `PASS — 5 scripts, 17/17 testes (270 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
+* **Espaço Livre Estimado no SSD ("Hogwarts"):** `~56 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
+* **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0, Godot 4.7.2, FFmpeg 9.1 e Python 3.14.0 + numpy/pillow/scipy operacionais; git push requer execução fora do sandbox com http.sslBackend=openssl)`
 
 ### Próxima Ação Exata ao Acordar (Copiar/Executar)
-1. Confirmar autorização do Mestre para iniciar a **Sprint 02 (`02.1`)**.
-2. Implementar as classes `Resource` tipadas: `res://scripts/resources/CharacterProfile.gd`, `ItemData.gd` e `LoreDocument.gd`.
-3. Consultar estritamente `lore.MD` Seções 3 e 4 antes de gerar os 9 perfis em `02.2`.
-4. Atualizar `status.MD` marcando `02.1` como `[x]`.
+1. Confirmar autorização do Mestre para iniciar a **Sprint 03 (`03.1`)**.
+2. Construir a cena `Z01_CidadeSegura` (Vila Nova de Tapera: Base UUC, Armazém de Suprimentos, Enfermaria, Quadro de Pistas e Saída para a Serra).
+3. Consultar estritamente `lore.MD` Seção 2 e 4 para diálogos de moradores e membros UUC em `03.2`.
+4. Atualizar `status.MD` marcando `03.1` como `[x]`.
 
 ---
 
@@ -45,11 +45,11 @@
 * [x] `01.5` Testes GUT (FSM do jogador, estamina, lanterna, câmera) + Commit & Push (`v0.1.0`)
 
 ### Sprint 02 — Sistema de Personagens (9 Perfis), Inventário & Ciclo Dia/Noite
-* [ ] `02.1` Criar Resources `CharacterProfile.gd`, `ItemData.gd`, `LoreDocument.gd`
-* [ ] `02.2` Gerar via `tools/gen_character.py` os 9 personagens + NPCs `.glb` e criar os 9 `.tres` em `res://data/characters/`
-* [ ] `02.3` Implementar Sistema de Inventário + Tela de Seleção de Personagem estilo UUC
-* [ ] `02.4` Implementar `TimeCycleManager.gd` (Dia/Entardecer/Noite/Madrugada) e `SaveSystem.gd` (JSON/Resource)
-* [ ] `02.5` Testes GUT (9 perfis, inventário, save/load, ciclos de tempo) + Commit & Push (`v0.2.0`)
+* [x] `02.1` Criar Resources `CharacterProfile.gd`, `ItemData.gd`, `LoreDocument.gd`
+* [x] `02.2` Gerar via `tools/gen_character.py` os 9 personagens + NPCs `.glb` e criar os 9 `.tres` em `res://data/characters/`
+* [x] `02.3` Implementar Sistema de Inventário + Tela de Seleção de Personagem estilo UUC
+* [x] `02.4` Implementar `TimeCycleManager.gd` (Dia/Entardecer/Noite/Madrugada) e `SaveSystem.gd` (JSON/Resource)
+* [x] `02.5` Testes GUT (9 perfis, inventário, save/load, ciclos de tempo) + Commit & Push (`v0.2.0`)
 
 ### Sprint 03 — `Z01_CidadeSegura` (Hub) & Sistema de Pistas/NPCs
 * [ ] `03.1` Construir cena `Z01_CidadeSegura` (Base UUC, Armazém, Enfermaria, Saída para a Serra)
@@ -119,7 +119,7 @@
 | :--- | :--- | :---: | :--- |
 | Texturas PBR `512x512` (6 presets) | `tools/gen_textures.py` | `[~] Smoke (concrete_mold)` | `res://assets/textures/` |
 | Kits Modulares 4x4m (4 biomas) | `tools/gen_modules.py` | `[~] Smoke (kit ferrovia)` | `res://assets/models/kits/` |
-| Personagens UUC + Criaturas (13 rigs) | `tools/gen_character.py` | `[~] Smoke (clara_youtuber)` | `res://assets/models/characters/` |
+| Personagens UUC + Criaturas (13 rigs) | `tools/gen_character.py` | `[x] 13/13 .glb gerados` | `res://assets/models/characters/` |
 | Trilhas e SFX Matemáticos (`.ogg`) | `tools/gen_audio.py` | `[x] 11/11 .ogg gerados` | `res://assets/audio/` |
 
 ---
@@ -130,7 +130,7 @@
   ```bash
   godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
   ```
-* **Último Resultado GUT:** `PASS — 3 scripts, 11/11 testes, 125 asserts, 0 erros (0.454s)`
+* **Último Resultado GUT:** `PASS — 5 scripts, 17/17 testes, 270 asserts, 0 erros (0.796s)`
 * **Patches Registrados em `patch-update.MD`:** `3 (PATCH-001, PATCH-002, PATCH-003)`
 
 ---
@@ -142,3 +142,4 @@
 | `Inicial` | `Sprint 00 (Setup)` | Documentos base `escopo-game.MD`, `ferramentas.MD` e `status.MD` criados. | Executar `00.1` (Git init, pastas, `.gitignore` e `project.godot`). |
 | `2026-12-07 00:51` | `Sprint 00 (00.1–00.5)` | Godot 4.7.2, Blender 5.3.0, FFmpeg 9.1, GUT 9.7.1, `tools/` + smoke test (`concrete_mold`, `ferrovia`, `clara_youtuber`, 11 `.ogg`) e GUT 4/4 verdes; registrados `PATCH-001` e `PATCH-002`. | Iniciar `01.1` (`EventBus.gd` + `StateMachine.gd` + `State.gd`) após autorização do Mestre. |
 | `2026-12-07 09:46` | `Sprint 01 (01.1–01.5)` | Implementados `EventBus`, `State`/`StateMachine`, `Player.tscn` (OTS `SpringArm3D`, FSM Idle/Walk/Sprint/Crouch, estamina e status fisiológicos), `FlashlightRig` + shader de cone volumétrico, Modo Ferramenta 1ª pessoa, `EnvironmentAlanWake.tscn` + `TaperaTestStage.tscn`, `PATCH-003` e GUT 11/11 verdes. | Iniciar `02.1` (`CharacterProfile.gd`, `ItemData.gd`, `LoreDocument.gd`) após autorização do Mestre. |
+| `2026-12-07 10:18` | `Sprint 02 (02.1–02.5)` | Criados `CharacterProfile`, `ItemData`, `LoreDocument`, 13 `.glb` via Blender 5.3.0, 11 itens + 9 perfis + manifesto S-09 `.tres`, `InventorySystem`, `CharacterSelectUI.tscn`, `TimeCycleManager` e `SaveSystem` (JSON) com GUT 17/17 verdes. | Iniciar `03.1` (`Z01_CidadeSegura`) após autorização do Mestre. |

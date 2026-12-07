@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/ItemData.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"shotgun_cal20"
+display_name = "Espingarda Calibre 20"
+description = "Arma antiga do Vale do Ribeira com munição raríssima; gera estampido alto que atrai ameaças."
+category = 3
+stackable = false
+max_stack = 1
+weight = 3.2
+value_brl = 0
+effect_tag = &"shotgun_blast"
+effect_power = 60.0
