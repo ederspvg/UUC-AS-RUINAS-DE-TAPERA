@@ -1,0 +1,124 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/zones/Z04_GaleriasFluviais.gd" id="1_z04"]
+[ext_resource type="PackedScene" path="res://scenes/world/EnvironmentAlanWake.tscn" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/galeria/fluvial_channel_4x4.glb" id="4_channel"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/galeria/tunnel_straight_4x4.glb" id="5_tunnel"]
+[ext_resource type="PackedScene" path="res://assets/models/kits/galeria/valve_pillar.glb" id="6_valve_mesh"]
+[ext_resource type="Shader" path="res://assets/shaders/murky_water.gdshader" id="7_water_shader"]
+[ext_resource type="Script" path="res://scripts/hazards/FluvialWaterVolume.gd" id="8_water_vol"]
+[ext_resource type="Script" path="res://scripts/systems/DrainageValve.gd" id="9_valve"]
+[ext_resource type="Script" path="res://scenes/world/generator/ZoneTransition.gd" id="10_trans"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(52, 0.4, 52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(52, 0.4, 52)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_water"]
+render_priority = 0
+shader = ExtResource("7_water_shader")
+shader_parameter/shallow_color = Color(0.18, 0.25, 0.2, 0.86)
+shader_parameter/deep_color = Color(0.08, 0.13, 0.11, 0.94)
+shader_parameter/wave_speed = 1.1
+shader_parameter/wave_height = 0.035
+shader_parameter/roughness_val = 0.22
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+material = SubResource("ShaderMaterial_water")
+size = Vector2(20, 20)
+subdivide_width = 16
+subdivide_depth = 16
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_water"]
+size = Vector3(20, 1.8, 20)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.6
+
+[node name="Z04_GaleriasFluviais" type="Node3D" node_paths=PackedStringArray("player", "environment_controller", "water_volume", "drainage_valve", "transition_to_machines", "transition_to_subterranean")]
+script = ExtResource("1_z04")
+player = NodePath("Player")
+environment_controller = NodePath("EnvironmentAlanWake")
+water_volume = NodePath("WaterSystem/FluvialWaterVolume")
+drainage_valve = NodePath("WaterSystem/DrainageValve")
+transition_to_machines = NodePath("Transitions/ToZ03Machines")
+transition_to_subterranean = NodePath("Transitions/ToZ05Subterranean")
+
+[node name="EnvironmentAlanWake" parent="." instance=ExtResource("2_env")]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="GalleryLayout" type="Node3D" parent="."]
+
+[node name="ChannelA" parent="GalleryLayout" instance=ExtResource("4_channel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="ChannelB" parent="GalleryLayout" instance=ExtResource("4_channel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="TunnelExit" parent="GalleryLayout" instance=ExtResource("5_tunnel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="WaterSystem" type="Node3D" parent="."]
+
+[node name="FluvialWaterVolume" type="Area3D" parent="WaterSystem" node_paths=PackedStringArray("water_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -4)
+script = ExtResource("8_water_vol")
+water_mesh = NodePath("WaterSurfaceMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterSystem/FluvialWaterVolume"]
+shape = SubResource("BoxShape3D_water")
+
+[node name="WaterSurfaceMesh" type="MeshInstance3D" parent="WaterSystem/FluvialWaterVolume"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("PlaneMesh_water")
+
+[node name="DrainageValve" type="Area3D" parent="WaterSystem" node_paths=PackedStringArray("water_volume")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 2)
+script = ExtResource("9_valve")
+water_volume = NodePath("../FluvialWaterVolume")
+interaction_id = &"z04_drain_valve"
+
+[node name="ValveMesh" parent="WaterSystem/DrainageValve" instance=ExtResource("6_valve_mesh")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaterSystem/DrainageValve"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Transitions" type="Node3D" parent="."]
+
+[node name="ToZ03Machines" type="Area3D" parent="Transitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 8)
+script = ExtResource("10_trans")
+target_zone_id = &"Z03_CasasDeMaquinas"
+target_spawn_id = &"spawn_from_fluvial"
+interaction_id = &"z04_to_z03"
+prompt_text = "Subir para Casas de Máquinas (Z03) [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transitions/ToZ03Machines"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="ToZ05Subterranean" type="Area3D" parent="Transitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12)
+script = ExtResource("10_trans")
+target_zone_id = &"Z05_GaleriasSubterraneas"
+target_spawn_id = &"spawn_from_fluvial"
+required_flag = &"z04_galleries_drained"
+interaction_id = &"z04_to_z05"
+prompt_text = "Entrar nas Galerias Subterrâneas (Z05) [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transitions/ToZ05Subterranean"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 5)

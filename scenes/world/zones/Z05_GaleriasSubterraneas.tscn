@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/zones/Z05_GaleriasSubterraneas.gd" id="1_z05"]
+[ext_resource type="PackedScene" path="res://scenes/world/EnvironmentAlanWake.tscn" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scenes/world/generator/DungeonGraphGenerator.gd" id="4_gen"]
+[ext_resource type="Script" path="res://scripts/hazards/ToxicGasPocket.gd" id="5_gas"]
+[ext_resource type="Script" path="res://scripts/LorePickup3D.gd" id="6_lore_pick"]
+[ext_resource type="Resource" path="res://data/lore/diario_capataz_z05.tres" id="7_diary"]
+[ext_resource type="Script" path="res://scenes/world/generator/ZoneTransition.gd" id="8_trans"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(64, 0.4, 64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(64, 0.4, 64)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gas"]
+radius = 3.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 1.6
+
+[node name="Z05_GaleriasSubterraneas" type="Node3D" node_paths=PackedStringArray("player", "environment_controller", "generator", "gas_pocket", "foreman_diary_pickup", "transition_to_fluvial", "transition_to_bunker")]
+script = ExtResource("1_z05")
+player = NodePath("Player")
+environment_controller = NodePath("EnvironmentAlanWake")
+generator = NodePath("DungeonGraphGenerator")
+gas_pocket = NodePath("Hazards/ToxicGasPocket")
+foreman_diary_pickup = NodePath("Pickups/ForemanDiaryPickup")
+transition_to_fluvial = NodePath("Transitions/ToZ04Fluvial")
+transition_to_bunker = NodePath("Transitions/ToZ06Bunker")
+
+[node name="EnvironmentAlanWake" parent="." instance=ExtResource("2_env")]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, -0.2, 16)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="DungeonGraphGenerator" type="Node3D" parent="."]
+script = ExtResource("4_gen")
+
+[node name="Hazards" type="Node3D" parent="."]
+
+[node name="ToxicGasPocket" type="Area3D" parent="Hazards"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 8)
+script = ExtResource("5_gas")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hazards/ToxicGasPocket"]
+shape = SubResource("SphereShape3D_gas")
+
+[node name="Pickups" type="Node3D" parent="."]
+
+[node name="ForemanDiaryPickup" type="Area3D" parent="Pickups"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 4)
+script = ExtResource("6_lore_pick")
+document = ExtResource("7_diary")
+interaction_id = &"lore_diario_capataz_z05"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pickups/ForemanDiaryPickup"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Transitions" type="Node3D" parent="."]
+
+[node name="ToZ04Fluvial" type="Area3D" parent="Transitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 0)
+script = ExtResource("8_trans")
+target_zone_id = &"Z04_GaleriasFluviais"
+target_spawn_id = &"spawn_from_subterranean"
+interaction_id = &"z05_to_z04"
+prompt_text = "Voltar para Galerias Fluviais (Z04) [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transitions/ToZ04Fluvial"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="ToZ06Bunker" type="Area3D" parent="Transitions"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1, 28)
+script = ExtResource("8_trans")
+target_zone_id = &"Z06_BunkerMataAtlantica"
+target_spawn_id = &"spawn_from_subterranean"
+interaction_id = &"z05_to_z06"
+prompt_text = "Subir para Bunker da Mata Atlântica (Z06) [E]"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Transitions/ToZ06Bunker"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

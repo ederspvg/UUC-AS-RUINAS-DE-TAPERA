@@ -68,6 +68,11 @@ var is_bleeding: bool = false
 var is_coughing: bool = false
 var is_intoxicated: bool = false
 
+var is_mask_equipped: bool = false
+var mask_filter_charge: float = 0.0
+var max_mask_filter: float = 100.0
+var environment_speed_multiplier: float = 1.0
+
 var _pitch_rad: float = 0.0
 var _cough_timer: float = 0.0
 var _footstep_timer: float = 0.0
@@ -104,6 +109,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		set_first_person_mode(false)
 	elif event.is_action_pressed(&"interact"):
 		try_interact()
+	elif event.is_action_pressed(&"use_mask"):
+		toggle_mask()
 
 
 func _physics_process(delta: float) -> void:
@@ -193,12 +200,47 @@ func get_move_input_vector() -> Vector2:
 
 
 func get_effective_speed(base_speed: float) -> float:
-	var speed: float = base_speed
+	var speed: float = base_speed * environment_speed_multiplier
 	if is_bleeding:
 		speed *= injured_speed_multiplier
 	if is_first_person_mode:
 		speed *= 0.65
 	return speed
+
+
+func set_environment_speed_multiplier(mult: float) -> void:
+	environment_speed_multiplier = clampf(mult, 0.2, 1.5)
+
+
+func toggle_mask() -> bool:
+	if is_mask_equipped:
+		is_mask_equipped = false
+		EventBus.player_status_changed.emit(&"mask_equipped", false)
+		return false
+
+	if mask_filter_charge <= 0.0 and inventory != null and inventory.has_item(&"mask_filter", 1):
+		inventory.use_item(&"mask_filter", self, flashlight_rig)
+
+	is_mask_equipped = true
+	EventBus.player_status_changed.emit(&"mask_equipped", true)
+	return true
+
+
+func has_active_gas_protection() -> bool:
+	return is_mask_equipped and mask_filter_charge > 0.0
+
+
+func recharge_mask_filter(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	mask_filter_charge = minf(max_mask_filter, mask_filter_charge + amount)
+
+
+func consume_mask_filter(delta: float, drain_per_sec: float) -> bool:
+	if not has_active_gas_protection():
+		return false
+	mask_filter_charge = maxf(0.0, mask_filter_charge - drain_per_sec * delta)
+	return mask_filter_charge > 0.0
 
 
 func move_character(input_dir: Vector2, base_speed: float, delta: float) -> void:

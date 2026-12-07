@@ -133,6 +133,7 @@ func use_item(item_id: StringName, player: Player = null, flashlight: Flashlight
 				applied = true
 		&"filter":
 			if player != null:
+				player.recharge_mask_filter(target_item.effect_power)
 				player.set_status(&"coughing", false)
 				player.set_status(&"intoxicated", false)
 				applied = true

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LoreDocument" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LoreDocument.gd" id="1_lore"]
+
+[resource]
+script = ExtResource("1_lore")
+id = &"diario_capataz_z05"
+title = "Diário do Capataz da Frente Norte (1971)"
+zone_id = &"Z05_GaleriasSubterraneas"
+doc_type = 1
+year_label = "1971"
+body_text = "Frente de serviço na rocha pré-cambriana. Hoje rompemos a parede norte e encontramos algo impossível: ela dava para túneis que nós não escavamos. O ar que vem de lá cheira a enxofre e mofo antigo."
+unlocks_flag = &"clue_tuneis_pre_existentes_z05"
+clue_points = 2
