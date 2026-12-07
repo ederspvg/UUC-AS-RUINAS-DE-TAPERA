@@ -1,0 +1,119 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/Player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/StateMachine.gd" id="2_fsm"]
+[ext_resource type="Script" path="res://scenes/player/states/PlayerIdleState.gd" id="3_idle"]
+[ext_resource type="Script" path="res://scenes/player/states/PlayerWalkState.gd" id="4_walk"]
+[ext_resource type="Script" path="res://scenes/player/states/PlayerSprintState.gd" id="5_sprint"]
+[ext_resource type="Script" path="res://scenes/player/states/PlayerCrouchState.gd" id="6_crouch"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/clara_youtuber.glb" id="7_model"]
+[ext_resource type="Script" path="res://scenes/player/FlashlightRig.gd" id="8_flashlight"]
+[ext_resource type="Shader" path="res://assets/shaders/flashlight_cone.gdshader" id="9_cone_shader"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_standing"]
+radius = 0.35
+height = 1.75
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_crouching"]
+radius = 0.35
+height = 1.05
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cone"]
+top_radius = 0.04
+bottom_radius = 2.6
+height = 14.0
+radial_segments = 16
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cone"]
+render_priority = 0
+shader = ExtResource("9_cone_shader")
+shader_parameter/cone_color = Color(1, 0.87, 0.69, 1)
+shader_parameter/alpha_strength = 0.0
+shader_parameter/edge_power = 2.2
+shader_parameter/cone_length = 14.0
+shader_parameter/dust_speed = 0.35
+shader_parameter/dust_amount = 0.25
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("state_machine", "camera_pivot", "spring_arm", "camera", "standing_collision", "crouching_collision", "visual_root", "flashlight_rig", "tool_raycast")]
+script = ExtResource("1_player")
+state_machine = NodePath("StateMachine")
+camera_pivot = NodePath("CameraPivot")
+spring_arm = NodePath("CameraPivot/SpringArm3D")
+camera = NodePath("CameraPivot/SpringArm3D/Camera3D")
+standing_collision = NodePath("StandingCollision")
+crouching_collision = NodePath("CrouchingCollision")
+visual_root = NodePath("VisualRoot")
+flashlight_rig = NodePath("CameraPivot/FlashlightRig")
+tool_raycast = NodePath("CameraPivot/SpringArm3D/Camera3D/ToolRayCast")
+
+[node name="StandingCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_standing")
+
+[node name="CrouchingCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+shape = SubResource("CapsuleShape3D_crouching")
+disabled = true
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="CharacterModel" parent="VisualRoot" instance=ExtResource("7_model")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 1.48, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+spring_length = 2.15
+margin = 0.15
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 70.0
+
+[node name="ToolRayCast" type="RayCast3D" parent="CameraPivot/SpringArm3D/Camera3D"]
+enabled = false
+target_position = Vector3(0, 0, -4.5)
+
+[node name="FlashlightRig" type="Node3D" parent="CameraPivot" node_paths=PackedStringArray("spot_light", "cone_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.18, -0.35)
+script = ExtResource("8_flashlight")
+spot_light = NodePath("SpotLight3D")
+cone_mesh = NodePath("VolumetricCone")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="CameraPivot/FlashlightRig"]
+visible = false
+light_color = Color(1, 0.87, 0.69, 1)
+light_energy = 3.2
+shadow_enabled = true
+spot_range = 24.0
+spot_attenuation = 1.4
+spot_angle = 32.0
+spot_angle_attenuation = 1.5
+
+[node name="VolumetricCone" type="MeshInstance3D" parent="CameraPivot/FlashlightRig"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, -7)
+visible = false
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_cone")
+material_override = SubResource("ShaderMaterial_cone")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state", "actor_node")]
+script = ExtResource("2_fsm")
+initial_state = NodePath("Idle")
+actor_node = NodePath("..")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("3_idle")
+
+[node name="Walk" type="Node" parent="StateMachine"]
+script = ExtResource("4_walk")
+
+[node name="Sprint" type="Node" parent="StateMachine"]
+script = ExtResource("5_sprint")
+
+[node name="Crouch" type="Node" parent="StateMachine"]
+script = ExtResource("6_crouch")

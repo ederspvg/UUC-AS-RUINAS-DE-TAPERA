@@ -13,6 +13,10 @@ config_version=5
 config/name="UUC: As Ruínas de Tapera"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+EventBus="*res://scenes/autoloads/EventBus.gd"
+
 [display]
 
 window/size/viewport_width=1280

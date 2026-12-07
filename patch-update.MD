@@ -15,6 +15,7 @@
 | `PATCH-000` | `Exemplo` | `Sprint 00` | `Template` | Modelo de referência (não conta como bug real) | `Referência` |
 | `PATCH-001` | `2026-12-07` | `Sprint 00` | `Blender/Tools` | `ReferenceError` de `Material` removido após `reset_scene()` em `tools/gen_modules.py` + guarda `use_nodes` | `Aplicado` |
 | `PATCH-002` | `2026-12-07` | `Sprint 00` | `Áudio/Textura` | `ValueError` em `tools/gen_audio.py` ao passar vetor LFO como `cutoff` escalar no filtro `butter` | `Aplicado` |
+| `PATCH-003` | `2026-12-07` | `Sprint 01` | `GDScript` | Polling de `inspect_camera` no `_physics_process` de `Player.gd` sobrescrevia `set_first_person_mode()` + timing de `Input.action_press` no teste GUT | `Aplicado` |
 
 ---
 
@@ -157,6 +158,47 @@
 
 #### 5. Regra Preventiva para `escopo-game-v2.MD`
 * Em síntese DSP com `scipy.signal.butter`, usar apenas cutoffs escalares constantes por estágio de filtro e aplicar modulação de LFO via crossfade/VCA entre bandas pré-filtradas. Atualizar `ferramentas.MD` Seção 5 na v2.
+
+---
+
+### [PATCH-003] Polling de `inspect_camera` sobrescrevendo `set_first_person_mode()` em `Player.gd`
+* **Data/Hora:** 2026-12-07 09:44
+* **Sprint / Sub-tarefa:** Sprint 01 — 01.5 (Testes GUT)
+* **Categoria:** `GDScript`
+* **Commit Relacionado:** `pendente até fim do sprint`
+
+#### 1. Sintoma Observado
+* Ao executar a suíte GUT headless do Sprint 01 (`res://tests/integration/test_sprint01_player_and_world.gd`):
+  * `test_hybrid_camera_ots_and_first_person_tool_mode` falhou porque `player.set_first_person_mode(true)` voltava para `false` após `_physics_process(0.05)` (`spring_length` permaneceu `2.15`, `fov` em `70.0`).
+  * `test_player_fsm_transitions_and_crouch_collision` falhou ao aguardar `await get_tree().physics_frame` após `Input.action_press(&"crouch")`, perdendo a janela de `is_action_just_pressed`.
+
+#### 2. Causa Raiz
+* Em `Player.gd`, `_update_tool_mode_input()` fazia polling contínuo de `Input.is_action_pressed(&"inspect_camera")` dentro de `_physics_process`, sobrescrevendo chamadas programáticas à API `set_first_person_mode()`.
+* No teste de agachamento, `await get_tree().physics_frame` avançava o frame após a janela síncrona de `Input.action_press` em modo headless.
+
+#### 3. Correção Aplicada (Arquivos & Scripts)
+* **Arquivos modificados:**
+  * `res://scenes/player/Player.gd`
+  * `res://tests/integration/test_sprint01_player_and_world.gd`
+* **Resumo técnico / Trecho corrigido:**
+  ```gdscript
+  func _unhandled_input(event: InputEvent) -> void:
+  	if event is InputEventMouseMotion:
+  		var mouse_motion: InputEventMouseMotion = event as InputEventMouseMotion
+  		if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+  			rotate_camera(mouse_motion.relative)
+  	elif event.is_action_pressed(&"inspect_camera"):
+  		set_first_person_mode(true)
+  	elif event.is_action_released(&"inspect_camera"):
+  		set_first_person_mode(false)
+  ```
+
+#### 4. Validação Pós-Correção
+* **Comando executado:** `Godot_v4.7.2-stable_win64_console.exe --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit`
+* **Resultado:** `PASS (3 scripts, 11/11 testes verdes, 125 asserts, 0.454s)`
+
+#### 5. Regra Preventiva para `escopo-game-v2.MD`
+* Ações de toggle/hold que também possuam API pública (`set_first_person_mode`, `set_enabled`) devem ser tratadas via eventos em `_unhandled_input()` em vez de polling contínuo em `_physics_process()`, evitando conflito entre input do usuário, cutscenes e testes GUT.
 
 ---
 

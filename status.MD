@@ -12,19 +12,19 @@
 ## 1. ESTADO ATUAL DA SESSÃO (PONTO DE RETOMADA)
 
 * **Versão do Escopo:** `v1.0` (`escopo-game.MD`)
-* **Sprint Ativo:** `Sprint 01 — Controlador 3ª Pessoa Over-the-Shoulder, Câmera Híbrida & Iluminação Alan Wake 1`
-* **Sub-tarefa Atual:** `01.1 — Implementar EventBus.gd (Autoload) e StateMachine.gd + State.gd base`
-* **Status Geral:** `SPRINT 00 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 01`
-* **Último Commit no GitHub:** `feat(sprint-00): fundacao Godot 4, GUT, tools e smoke test` (Tag `v0.0.1`)
-* **Status dos Testes GUT:** `PASS — 4/4 testes (44 asserts, 0 erros) em res://tests/unit/test_smoke_sprint00.gd (Godot 4.7.2 + GUT 9.7.1)`
-* **Espaço Livre Estimado no SSD ("Hogwarts"):** `57.48 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
-* **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0 em C:\Program Files\Blender Foundation\Blender 5.3; Godot 4.7.2, FFmpeg 9.1 e Python 3.11.9 operacionais)`
+* **Sprint Ativo:** `Sprint 02 — Sistema de Personagens (9 Perfis), Inventário & Ciclo Dia/Noite`
+* **Sub-tarefa Atual:** `02.1 — Criar Resources CharacterProfile.gd, ItemData.gd, LoreDocument.gd`
+* **Status Geral:** `SPRINT 01 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 02`
+* **Último Commit no GitHub:** `feat(sprint-01): controlador OTS, modo ferramenta, lanterna volumetrica e atmosfera Alan Wake` (Tag `v0.1.0`)
+* **Status dos Testes GUT:** `PASS — 3 scripts, 11/11 testes (125 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
+* **Espaço Livre Estimado no SSD ("Hogwarts"):** `~57 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
+* **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0, Godot 4.7.2, FFmpeg 9.1 e Python 3.11.9 operacionais; git push requer execução fora do sandbox com http.sslBackend=openssl)`
 
 ### Próxima Ação Exata ao Acordar (Copiar/Executar)
-1. Confirmar autorização do Mestre para iniciar a **Sprint 01 (`01.1`)**.
-2. Implementar `res://scenes/autoloads/EventBus.gd` com tipagem estrita (sinais de estamina, status fisiológicos, ruído, luz, interação e ameaças) e registrá-lo como Autoload em `project.godot`.
-3. Implementar as classes base `res://scripts/State.gd` e `res://scripts/StateMachine.gd` com tipagem estrita.
-4. Atualizar `status.MD` marcando `01.1` como `[x]`.
+1. Confirmar autorização do Mestre para iniciar a **Sprint 02 (`02.1`)**.
+2. Implementar as classes `Resource` tipadas: `res://scripts/resources/CharacterProfile.gd`, `ItemData.gd` e `LoreDocument.gd`.
+3. Consultar estritamente `lore.MD` Seções 3 e 4 antes de gerar os 9 perfis em `02.2`.
+4. Atualizar `status.MD` marcando `02.1` como `[x]`.
 
 ---
 
@@ -38,11 +38,11 @@
 * [x] `00.5` Criar teste smoke GUT + Commit inicial e `git push` para `https://github.com/ederspvg/UUC-AS-RUINAS-DE-TAPERA`
 
 ### Sprint 01 — Controlador 3ª Pessoa *Over-the-Shoulder*, Câmera Híbrida & Iluminação *Alan Wake 1*
-* [ ] `01.1` Implementar `EventBus.gd` (Autoload) e `StateMachine.gd` + `State.gd` base
-* [ ] `01.2` Implementar `Player.tscn` (3ª Pessoa *Over-the-Shoulder* + `SpringArm3D` + estamina + status fisiológicos)
-* [ ] `01.3` Implementar Modo Ferramenta (1ª Pessoa ao segurar câmera/inspeção) + Lanterna com shader de cone volumétrico falso
-* [ ] `01.4` Configurar `WorldEnvironment` estilo *Alan Wake 1* (neblina fria + contraste térmico)
-* [ ] `01.5` Testes GUT (FSM do jogador, estamina, lanterna, câmera) + Commit & Push (`v0.1.0`)
+* [x] `01.1` Implementar `EventBus.gd` (Autoload) e `StateMachine.gd` + `State.gd` base
+* [x] `01.2` Implementar `Player.tscn` (3ª Pessoa *Over-the-Shoulder* + `SpringArm3D` + estamina + status fisiológicos)
+* [x] `01.3` Implementar Modo Ferramenta (1ª Pessoa ao segurar câmera/inspeção) + Lanterna com shader de cone volumétrico falso
+* [x] `01.4` Configurar `WorldEnvironment` estilo *Alan Wake 1* (neblina fria + contraste térmico)
+* [x] `01.5` Testes GUT (FSM do jogador, estamina, lanterna, câmera) + Commit & Push (`v0.1.0`)
 
 ### Sprint 02 — Sistema de Personagens (9 Perfis), Inventário & Ciclo Dia/Noite
 * [ ] `02.1` Criar Resources `CharacterProfile.gd`, `ItemData.gd`, `LoreDocument.gd`
@@ -130,8 +130,8 @@
   ```bash
   godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
   ```
-* **Último Resultado GUT:** `PASS — 1 script, 4/4 testes, 44 asserts, 0 erros (0.413s)`
-* **Patches Registrados em `patch-update.MD`:** `2 (PATCH-001, PATCH-002)`
+* **Último Resultado GUT:** `PASS — 3 scripts, 11/11 testes, 125 asserts, 0 erros (0.454s)`
+* **Patches Registrados em `patch-update.MD`:** `3 (PATCH-001, PATCH-002, PATCH-003)`
 
 ---
 
@@ -141,3 +141,4 @@
 | :--- | :--- | :--- | :--- |
 | `Inicial` | `Sprint 00 (Setup)` | Documentos base `escopo-game.MD`, `ferramentas.MD` e `status.MD` criados. | Executar `00.1` (Git init, pastas, `.gitignore` e `project.godot`). |
 | `2026-12-07 00:51` | `Sprint 00 (00.1–00.5)` | Godot 4.7.2, Blender 5.3.0, FFmpeg 9.1, GUT 9.7.1, `tools/` + smoke test (`concrete_mold`, `ferrovia`, `clara_youtuber`, 11 `.ogg`) e GUT 4/4 verdes; registrados `PATCH-001` e `PATCH-002`. | Iniciar `01.1` (`EventBus.gd` + `StateMachine.gd` + `State.gd`) após autorização do Mestre. |
+| `2026-12-07 09:46` | `Sprint 01 (01.1–01.5)` | Implementados `EventBus`, `State`/`StateMachine`, `Player.tscn` (OTS `SpringArm3D`, FSM Idle/Walk/Sprint/Crouch, estamina e status fisiológicos), `FlashlightRig` + shader de cone volumétrico, Modo Ferramenta 1ª pessoa, `EnvironmentAlanWake.tscn` + `TaperaTestStage.tscn`, `PATCH-003` e GUT 11/11 verdes. | Iniciar `02.1` (`CharacterProfile.gd`, `ItemData.gd`, `LoreDocument.gd`) após autorização do Mestre. |
