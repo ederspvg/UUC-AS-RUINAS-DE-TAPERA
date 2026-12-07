@@ -9,7 +9,10 @@
 .import/
 export.cfg
 export_credentials.cfg
+export_presets.cfg
 *.tmp
+*.log
+builds/
 
 # Imported translations (automatically generated from CSV files)
 *.translation
@@ -23,3 +26,16 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# Blender & Python Intermediários (Economia de SSD)
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+temp_assets/
+.venv/
+
+# OS
+Thumbs.db
+Desktop.ini
+

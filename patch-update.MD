@@ -13,6 +13,8 @@
 | ID | Data | Sprint | Categoria | Resumo do Problema & Correção | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `PATCH-000` | `Exemplo` | `Sprint 00` | `Template` | Modelo de referência (não conta como bug real) | `Referência` |
+| `PATCH-001` | `2026-12-07` | `Sprint 00` | `Blender/Tools` | `ReferenceError` de `Material` removido após `reset_scene()` em `tools/gen_modules.py` + guarda `use_nodes` | `Aplicado` |
+| `PATCH-002` | `2026-12-07` | `Sprint 00` | `Áudio/Textura` | `ValueError` em `tools/gen_audio.py` ao passar vetor LFO como `cutoff` escalar no filtro `butter` | `Aplicado` |
 
 ---
 
@@ -53,6 +55,108 @@
 ## 3. HISTÓRICO DE PATCHES APLICADOS
 
 *(Abaixo desta linha o Antigravity deve anexar cronologicamente todos os patches reais encontrados durante o desenvolvimento da v1.)*
+
+### [PATCH-001] `ReferenceError` de `Material` em `tools/gen_modules.py` após `reset_scene()`
+* **Data/Hora:** 2026-12-07 00:45
+* **Sprint / Sub-tarefa:** Sprint 00 — 00.4 (Smoke test do pipeline)
+* **Categoria:** `Blender/Tools`
+* **Commit Relacionado:** `pendente até fim do sprint`
+
+#### 1. Sintoma Observado
+* Ao executar `blender -b -P tools/gen_modules.py -- --kit ferrovia --out assets/models/kits --tex assets/textures` no Blender 5.3.0:
+  ```text
+  C:\DEV\GITHUB\UCC-TAPERA\tools\gen_modules.py:30: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+    mat.use_nodes = True
+  Traceback (most recent call last):
+    File "C:\DEV\GITHUB\UCC-TAPERA\tools\gen_modules.py", line 257, in <module>
+      main()
+    File "C:\DEV\GITHUB\UCC-TAPERA\tools\gen_modules.py", line 111, in build_ferrovia
+      obj = build_mesh_obj("floor_rail_4x4", mat_wood, lambda bm: add_box(bm, (0, 0, -0.1), (4.0, 4.0, 0.2)))
+    File "C:\DEV\GITHUB\UCC-TAPERA\tools\gen_modules.py", line 97, in build_mesh_obj
+      obj.data.materials.append(mat)
+  ReferenceError: StructRNA of type Material has been removed
+  ```
+
+#### 2. Causa Raiz
+* As funções `build_ferrovia`, `build_galeria`, `build_mata` e `build_lab_catacumba` instanciavam os materiais (`make_pbr_material(...)`) em `bpy.data.materials` *antes* de chamar `build_mesh_obj(...)`.
+* Como `build_mesh_obj(...)` chama `reset_scene()` (`bpy.ops.wm.read_factory_settings(use_empty=True)`), todos os datablocks de materiais criados previamente eram destruídos, invalidando a referência `StructRNA` passada por parâmetro.
+* Adicionalmente, no Blender 5.3+, atribuir diretamente `mat.use_nodes = True` emite `DeprecationWarning` (já vem ativo por padrão).
+
+#### 3. Correção Aplicada (Arquivos & Scripts)
+* **Arquivos modificados:**
+  * `tools/gen_modules.py` *(sincronizar com `ferramentas.MD` na revisão v2)*
+  * `tools/gen_character.py` *(guarda preventiva `if not mat.use_nodes: mat.use_nodes = True`)*
+* **Resumo técnico / Trecho corrigido:**
+  * `make_pbr_material(...)` passou a retornar uma função fábrica (`_create`) que instancia o `Material` apenas após `reset_scene()` dentro de `build_mesh_obj(...)`, além de checar `if not mat.use_nodes:`.
+  ```python
+  def make_pbr_material(...):
+      def _create() -> bpy.types.Material:
+          mat = bpy.data.materials.new(name=name)
+          if not mat.use_nodes:
+              mat.use_nodes = True
+          ...
+          return mat
+      return _create
+
+  def build_mesh_obj(name: str, mat_or_factory, builder_fn) -> bpy.types.Object:
+      reset_scene()
+      mat = mat_or_factory() if callable(mat_or_factory) else mat_or_factory
+      ...
+  ```
+
+#### 4. Validação Pós-Correção
+* **Comando executado:** `blender -b -P tools/gen_modules.py -- --kit ferrovia --out assets/models/kits --tex assets/textures`
+* **Resultado:** `PASS (5/5 arquivos .glb do kit ferrovia exportados com sucesso, exit code 0)`
+
+#### 5. Regra Preventiva para `escopo-game-v2.MD`
+* Nunca manter referências diretas a datablocks do Blender (`Material`, `Image`, `Mesh`) através de chamadas a `bpy.ops.wm.read_factory_settings(...)`; sempre criar datablocks via fábrica/callback após o reset de cena. Atualizar `ferramentas.MD` Seção 3 e 4 na v2.
+
+---
+
+### [PATCH-002] `ValueError` em `tools/gen_audio.py` ao modular cutoff com array NumPy
+* **Data/Hora:** 2026-12-07 00:45
+* **Sprint / Sub-tarefa:** Sprint 00 — 00.4 (Smoke test do pipeline)
+* **Categoria:** `Áudio/Textura`
+* **Commit Relacionado:** `pendente até fim do sprint`
+
+#### 1. Sintoma Observado
+* Ao executar `python tools/gen_audio.py --all --out assets/audio`:
+  ```text
+  File "C:\DEV\GITHUB\UCC-TAPERA\tools\gen_audio.py", line 65, in gen_drone_mist
+    wind = lowpass(rng.normal(0, 0.25, len(t)), 280.0 + 180.0 * lfo)
+  File "C:\DEV\GITHUB\UCC-TAPERA\tools\gen_audio.py", line 46, in lowpass
+    b, a = butter(3, min(cutoff / (SR * 0.5), 0.95), btype="low")
+  ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+  ```
+
+#### 2. Causa Raiz
+* Em `gen_drone_mist()`, `lfo` é um `np.ndarray` de comprimento `len(t)`, logo `280.0 + 180.0 * lfo` também é um vetor NumPy.
+* `lowpass()` utilizava `min(cutoff / (SR * 0.5), 0.95)` e `scipy.signal.butter()`, ambos exigindo frequência de corte escalar fixa (um filtro IIR `butter` não aceita vetor variante no tempo diretamente).
+
+#### 3. Correção Aplicada (Arquivos & Scripts)
+* **Arquivos modificados:**
+  * `tools/gen_audio.py` *(sincronizar com `ferramentas.MD` na revisão v2)*
+* **Resumo técnico / Trecho corrigido:**
+  * Substituída a chamada com vetor por interpolação controlada pelo `lfo` entre duas bandas filtradas (`180 Hz` e `460 Hz`) em `gen_drone_mist()`, além de normalização segura de `cutoff` em `lowpass()`.
+  ```python
+  def lowpass(sig: np.ndarray, cutoff: float) -> np.ndarray:
+      cutoff_val = float(np.mean(cutoff)) if isinstance(cutoff, np.ndarray) else float(cutoff)
+      b, a = butter(3, min(cutoff_val / (SR * 0.5), 0.95), btype="low")
+      return lfilter(b, a, sig)
+
+  # Em gen_drone_mist:
+  wind_raw = rng.normal(0, 0.25, len(t))
+  wind_dark = lowpass(wind_raw, 180.0)
+  wind_airy = lowpass(wind_raw, 460.0)
+  wind = wind_dark * (1.0 - lfo) + wind_airy * lfo
+  ```
+
+#### 4. Validação Pós-Correção
+* **Comando executado:** `python tools/gen_audio.py --all --out assets/audio`
+* **Resultado:** `PASS (11/11 arquivos .ogg gerados via FFmpeg 9.1, exit code 0)`
+
+#### 5. Regra Preventiva para `escopo-game-v2.MD`
+* Em síntese DSP com `scipy.signal.butter`, usar apenas cutoffs escalares constantes por estágio de filtro e aplicar modulação de LFO via crossfade/VCA entre bandas pré-filtradas. Atualizar `ferramentas.MD` Seção 5 na v2.
 
 ---
 

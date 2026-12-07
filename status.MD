@@ -12,30 +12,30 @@
 ## 1. ESTADO ATUAL DA SESSÃO (PONTO DE RETOMADA)
 
 * **Versão do Escopo:** `v1.0` (`escopo-game.MD`)
-* **Sprint Ativo:** `Sprint 00 — Fundação, Git, Pipeline Headless & ferramentas.MD`
-* **Sub-tarefa Atual:** `00.1 — Inicializar repositório Git, .gitignore e estrutura de pastas Godot 4`
-* **Status Geral:** `AGUARDANDO INÍCIO DA EXECUÇÃO PELO ANTIGRAVITY`
-* **Último Commit no GitHub:** `Nenhum ainda (repositório alvo: https://github.com/ederspvg/UUC-AS-RUINAS-DE-TAPERA)`
-* **Status dos Testes GUT:** `Não executado (GUT ainda não instalado)`
-* **Espaço Livre Estimado no SSD ("Hogwarts"):** `~58 GB (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
-* **Bloqueios Conhecidos:** `Nenhum`
+* **Sprint Ativo:** `Sprint 01 — Controlador 3ª Pessoa Over-the-Shoulder, Câmera Híbrida & Iluminação Alan Wake 1`
+* **Sub-tarefa Atual:** `01.1 — Implementar EventBus.gd (Autoload) e StateMachine.gd + State.gd base`
+* **Status Geral:** `SPRINT 00 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 01`
+* **Último Commit no GitHub:** `feat(sprint-00): fundacao Godot 4, GUT, tools e smoke test` (Tag `v0.0.1`)
+* **Status dos Testes GUT:** `PASS — 4/4 testes (44 asserts, 0 erros) em res://tests/unit/test_smoke_sprint00.gd (Godot 4.7.2 + GUT 9.7.1)`
+* **Espaço Livre Estimado no SSD ("Hogwarts"):** `57.48 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
+* **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0 em C:\Program Files\Blender Foundation\Blender 5.3; Godot 4.7.2, FFmpeg 9.1 e Python 3.11.9 operacionais)`
 
 ### Próxima Ação Exata ao Acordar (Copiar/Executar)
-1. Verificar versões instaladas no ambiente via terminal: `godot --version`, `blender --version`, `python --version`, `ffmpeg -version`, `git --version`.
-2. Criar `.gitignore`, estrutura de diretórios `res://` conforme Seção 3.1 de `escopo-game.MD` e `project.godot` com renderer `Compatibility`.
-3. Criar os scripts Python da pasta `tools/` extraindo-os fielmente de `ferramentas.MD`.
-4. Atualizar este `status.MD` marcando `00.1` como `[x]`.
+1. Confirmar autorização do Mestre para iniciar a **Sprint 01 (`01.1`)**.
+2. Implementar `res://scenes/autoloads/EventBus.gd` com tipagem estrita (sinais de estamina, status fisiológicos, ruído, luz, interação e ameaças) e registrá-lo como Autoload em `project.godot`.
+3. Implementar as classes base `res://scripts/State.gd` e `res://scripts/StateMachine.gd` com tipagem estrita.
+4. Atualizar `status.MD` marcando `01.1` como `[x]`.
 
 ---
 
 ## 2. CHECKLIST ATÔMICO DOS SPRINTS (V1 COMPLETA DE TAPERA)
 
 ### Sprint 00 — Fundação, Git, Pipeline Headless & `ferramentas.MD`
-* [ ] `00.1` Criar `.gitignore`, diretórios `res://` e `project.godot` (`Compatibility` + Input Map base)
-* [ ] `00.2` Instalar e validar addon `GUT` em `res://addons/gut/`
-* [ ] `00.3` Extrair scripts Python de `ferramentas.MD` para `tools/` e instalar deps (`numpy`, `pillow`, `scipy`)
-* [ ] `00.4` Smoke test do pipeline (`run_pipeline.py`): gerar 1 textura, 1 módulo `.glb`, 1 personagem `.glb` e 1 áudio `.ogg`
-* [ ] `00.5` Criar teste smoke GUT + Commit inicial e `git push` para `https://github.com/ederspvg/UUC-AS-RUINAS-DE-TAPERA`
+* [x] `00.1` Criar `.gitignore`, diretórios `res://` e `project.godot` (`Compatibility` + Input Map base)
+* [x] `00.2` Instalar e validar addon `GUT` em `res://addons/gut/`
+* [x] `00.3` Extrair scripts Python de `ferramentas.MD` para `tools/` e instalar deps (`numpy`, `pillow`, `scipy`)
+* [x] `00.4` Smoke test do pipeline (`run_pipeline.py`): gerar 1 textura, 1 módulo `.glb`, 1 personagem `.glb` e 1 áudio `.ogg`
+* [x] `00.5` Criar teste smoke GUT + Commit inicial e `git push` para `https://github.com/ederspvg/UUC-AS-RUINAS-DE-TAPERA`
 
 ### Sprint 01 — Controlador 3ª Pessoa *Over-the-Shoulder*, Câmera Híbrida & Iluminação *Alan Wake 1*
 * [ ] `01.1` Implementar `EventBus.gd` (Autoload) e `StateMachine.gd` + `State.gd` base
@@ -117,10 +117,10 @@
 
 | Categoria | Script Gerador | Status | Destino |
 | :--- | :--- | :---: | :--- |
-| Texturas PBR `512x512` (6 presets) | `tools/gen_textures.py` | `[ ] Pendente` | `res://assets/textures/` |
-| Kits Modulares 4x4m (4 biomas) | `tools/gen_modules.py` | `[ ] Pendente` | `res://assets/models/kits/` |
-| Personagens UUC + Criaturas (13 rigs) | `tools/gen_character.py` | `[ ] Pendente` | `res://assets/models/characters/` |
-| Trilhas e SFX Matemáticos (`.ogg`) | `tools/gen_audio.py` | `[ ] Pendente` | `res://assets/audio/` |
+| Texturas PBR `512x512` (6 presets) | `tools/gen_textures.py` | `[~] Smoke (concrete_mold)` | `res://assets/textures/` |
+| Kits Modulares 4x4m (4 biomas) | `tools/gen_modules.py` | `[~] Smoke (kit ferrovia)` | `res://assets/models/kits/` |
+| Personagens UUC + Criaturas (13 rigs) | `tools/gen_character.py` | `[~] Smoke (clara_youtuber)` | `res://assets/models/characters/` |
+| Trilhas e SFX Matemáticos (`.ogg`) | `tools/gen_audio.py` | `[x] 11/11 .ogg gerados` | `res://assets/audio/` |
 
 ---
 
@@ -130,8 +130,8 @@
   ```bash
   godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
   ```
-* **Último Resultado GUT:** `N/A`
-* **Patches Registrados em `patch-update.MD`:** `0`
+* **Último Resultado GUT:** `PASS — 1 script, 4/4 testes, 44 asserts, 0 erros (0.413s)`
+* **Patches Registrados em `patch-update.MD`:** `2 (PATCH-001, PATCH-002)`
 
 ---
 
@@ -140,3 +140,4 @@
 | Data/Hora | Sprint/Tarefa | Resumo do Que Foi Feito | Próximo Passo Deixado |
 | :--- | :--- | :--- | :--- |
 | `Inicial` | `Sprint 00 (Setup)` | Documentos base `escopo-game.MD`, `ferramentas.MD` e `status.MD` criados. | Executar `00.1` (Git init, pastas, `.gitignore` e `project.godot`). |
+| `2026-12-07 00:51` | `Sprint 00 (00.1–00.5)` | Godot 4.7.2, Blender 5.3.0, FFmpeg 9.1, GUT 9.7.1, `tools/` + smoke test (`concrete_mold`, `ferrovia`, `clara_youtuber`, 11 `.ogg`) e GUT 4/4 verdes; registrados `PATCH-001` e `PATCH-002`. | Iniciar `01.1` (`EventBus.gd` + `StateMachine.gd` + `State.gd`) após autorização do Mestre. |
