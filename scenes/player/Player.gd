@@ -21,6 +21,7 @@ enum ToolType {
 @export var flashlight_rig: FlashlightRig = null
 @export var tool_raycast: RayCast3D = null
 @export var inventory: InventorySystem = null
+@export var interaction_area: Area3D = null
 
 @export_group("Movimento")
 @export var walk_speed: float = 3.2
@@ -101,6 +102,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		set_first_person_mode(true)
 	elif event.is_action_released(&"inspect_camera"):
 		set_first_person_mode(false)
+	elif event.is_action_pressed(&"interact"):
+		try_interact()
 
 
 func _physics_process(delta: float) -> void:
@@ -140,6 +143,30 @@ func get_inspected_target() -> Node:
 	tool_raycast.force_raycast_update()
 	if tool_raycast.is_colliding():
 		return tool_raycast.get_collider() as Node
+	return null
+
+
+func get_nearest_interactable() -> Interactable3D:
+	if interaction_area == null:
+		return null
+	var nearest: Interactable3D = null
+	var best_dist_sq: float = INF
+	for area: Area3D in interaction_area.get_overlapping_areas():
+		if area is Interactable3D:
+			var cand: Interactable3D = area as Interactable3D
+			if not cand.is_enabled:
+				continue
+			var d_sq: float = global_position.distance_squared_to(cand.global_position)
+			if d_sq < best_dist_sq:
+				best_dist_sq = d_sq
+				nearest = cand
+	return nearest
+
+
+func try_interact() -> Interactable3D:
+	var target: Interactable3D = get_nearest_interactable()
+	if target != null and target.interact(self):
+		return target
 	return null
 
 

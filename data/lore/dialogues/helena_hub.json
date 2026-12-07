@@ -1,0 +1,23 @@
+{
+  "npc_id": "helena_eng",
+  "entry_day": "start",
+  "entry_night": "start",
+  "nodes": {
+    "start": {
+      "speaker": "Eng. Helena Costa",
+      "text": "Os mapas municipais de Tapera foram adulterados nos anos 70. As galerias fluviais (Z04) têm válvulas mecânicas de drenagem — sem baixar o nível da água, você não cruza, e há marcas de garras acima da linha d'água.",
+      "choices": [
+        {
+          "label": "Marcar válvulas de drenagem no Diário UUC",
+          "next_id": "marked",
+          "unlock_flags": ["clue_flooded_galleries_z04", "zone_unlocked_z04"]
+        }
+      ]
+    },
+    "marked": {
+      "speaker": "Eng. Helena Costa",
+      "text": "Anotado. As casas de máquinas (Z03) também alimentavam um ramal de alta tensão desviado para o fundo da mata, muito além da demanda de uma vila ferroviária.",
+      "choices": []
+    }
+  }
+}

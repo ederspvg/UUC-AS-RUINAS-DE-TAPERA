@@ -1,0 +1,23 @@
+{
+  "npc_id": "mateus_arquivista",
+  "entry_day": "start",
+  "entry_night": "start",
+  "nodes": {
+    "start": {
+      "speaker": "Mateus \"Prata\" Alves",
+      "text": "Bem-vindo à Vila Nova de Tapera. O quadro da pousada reúne os recortes vazados de 1986. Lembre-se: nas galerias com mofo negro, sem filtro na máscara você começa a tossir e entrega sua posição.",
+      "choices": [
+        {
+          "label": "Liberar rota inicial da Estação Ferroviária (Z02)",
+          "next_id": "briefed",
+          "unlock_flags": ["clue_vigias_ferrovia_z02", "zone_unlocked_z02"]
+        }
+      ]
+    },
+    "briefed": {
+      "speaker": "Mateus \"Prata\" Alves",
+      "text": "Rota marcada no seu Diário UUC. Passe no Armazém para pegar pilhas, filtros ou curativos antes de seguir pela trilha da serra.",
+      "choices": []
+    }
+  }
+}

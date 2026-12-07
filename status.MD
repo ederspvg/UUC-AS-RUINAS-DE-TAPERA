@@ -12,19 +12,19 @@
 ## 1. ESTADO ATUAL DA SESSÃO (PONTO DE RETOMADA)
 
 * **Versão do Escopo:** `v1.0` (`escopo-game.MD`)
-* **Sprint Ativo:** `Sprint 03 — Z01_CidadeSegura (Hub) & Sistema de Pistas/NPCs`
-* **Sub-tarefa Atual:** `03.1 — Construir cena Z01_CidadeSegura (Base UUC, Armazém, Enfermaria, Saída para a Serra)`
-* **Status Geral:** `SPRINT 02 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 03`
-* **Último Commit no GitHub:** `feat(sprint-02): resources UUC, 13 modelos .glb, inventario, selecao de personagem, ciclo dia/noite e save JSON` (Tag `v0.2.0`)
-* **Status dos Testes GUT:** `PASS — 5 scripts, 17/17 testes (270 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
+* **Sprint Ativo:** `Sprint 04 — Kits Modulares (ferramentas.MD) & Gerador Procedural em Grafo`
+* **Sub-tarefa Atual:** `04.1 — Executar tools/gen_modules.py --kit all gerando os 4 kits modulares 4m x 4m`
+* **Status Geral:** `SPRINT 03 CONCLUÍDA — AGUARDANDO AUTORIZAÇÃO DO MESTRE PARA INICIAR SPRINT 04`
+* **Último Commit no GitHub:** `feat(sprint-03): hub Z01_CidadeSegura, sistema de dialogos lore.MD, armazem, enfermaria e Diario UUC` (Tag `v0.3.0`)
+* **Status dos Testes GUT:** `PASS — 7 scripts, 22/22 testes (332 asserts, 0 erros) em Godot 4.7.2 + GUT 9.7.1`
 * **Espaço Livre Estimado no SSD ("Hogwarts"):** `~56 GB livres (MANTER VIGILÂNCIA — limpar arquivos temporários após exportações)`
 * **Bloqueios Conhecidos:** `Nenhum (Blender 5.3.0, Godot 4.7.2, FFmpeg 9.1 e Python 3.14.0 + numpy/pillow/scipy operacionais; git push requer execução fora do sandbox com http.sslBackend=openssl)`
 
 ### Próxima Ação Exata ao Acordar (Copiar/Executar)
-1. Confirmar autorização do Mestre para iniciar a **Sprint 03 (`03.1`)**.
-2. Construir a cena `Z01_CidadeSegura` (Vila Nova de Tapera: Base UUC, Armazém de Suprimentos, Enfermaria, Quadro de Pistas e Saída para a Serra).
-3. Consultar estritamente `lore.MD` Seção 2 e 4 para diálogos de moradores e membros UUC em `03.2`.
-4. Atualizar `status.MD` marcando `03.1` como `[x]`.
+1. Confirmar autorização do Mestre para iniciar a **Sprint 04 (`04.1`)**.
+2. Executar `tools/gen_textures.py --all` e `tools/gen_modules.py --kit all` via Blender 5.3.0 headless gerando os 4 kits modulares `4m x 4m` (`ferrovia`, `galeria`, `mata`, `lab_catacumba`).
+3. Implementar `DungeonGraphGenerator.gd` e `ZoneTransition.gd` com conectividade garantida.
+4. Atualizar `status.MD` marcando `04.1` como `[x]`.
 
 ---
 
@@ -52,10 +52,10 @@
 * [x] `02.5` Testes GUT (9 perfis, inventário, save/load, ciclos de tempo) + Commit & Push (`v0.2.0`)
 
 ### Sprint 03 — `Z01_CidadeSegura` (Hub) & Sistema de Pistas/NPCs
-* [ ] `03.1` Construir cena `Z01_CidadeSegura` (Base UUC, Armazém, Enfermaria, Saída para a Serra)
-* [ ] `03.2` Implementar Sistema de Diálogos + Entrevistas desbloqueando flags de pistas/rotas
-* [ ] `03.3` Implementar UI do Diário UUC (Mapa de Tapera, Pistas, Troféus por personagem, Loja/Descanso)
-* [ ] `03.4` Testes GUT (economia de suprimentos, diálogos/flags, descanso/cura) + Commit & Push (`v0.3.0`)
+* [x] `03.1` Construir cena `Z01_CidadeSegura` (Base UUC, Armazém, Enfermaria, Saída para a Serra)
+* [x] `03.2` Implementar Sistema de Diálogos + Entrevistas desbloqueando flags de pistas/rotas
+* [x] `03.3` Implementar UI do Diário UUC (Mapa de Tapera, Pistas, Troféus por personagem, Loja/Descanso)
+* [x] `03.4` Testes GUT (economia de suprimentos, diálogos/flags, descanso/cura) + Commit & Push (`v0.3.0`)
 
 ### Sprint 04 — Kits Modulares (`ferramentas.MD`) & Gerador Procedural em Grafo
 * [ ] `04.1` Executar `tools/gen_modules.py --kit all` gerando os 4 kits modulares `4m x 4m`
@@ -130,7 +130,7 @@
   ```bash
   godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
   ```
-* **Último Resultado GUT:** `PASS — 5 scripts, 17/17 testes, 270 asserts, 0 erros (0.796s)`
+* **Último Resultado GUT:** `PASS — 7 scripts, 22/22 testes, 332 asserts, 0 erros (0.776s)`
 * **Patches Registrados em `patch-update.MD`:** `3 (PATCH-001, PATCH-002, PATCH-003)`
 
 ---
@@ -143,3 +143,4 @@
 | `2026-12-07 00:51` | `Sprint 00 (00.1–00.5)` | Godot 4.7.2, Blender 5.3.0, FFmpeg 9.1, GUT 9.7.1, `tools/` + smoke test (`concrete_mold`, `ferrovia`, `clara_youtuber`, 11 `.ogg`) e GUT 4/4 verdes; registrados `PATCH-001` e `PATCH-002`. | Iniciar `01.1` (`EventBus.gd` + `StateMachine.gd` + `State.gd`) após autorização do Mestre. |
 | `2026-12-07 09:46` | `Sprint 01 (01.1–01.5)` | Implementados `EventBus`, `State`/`StateMachine`, `Player.tscn` (OTS `SpringArm3D`, FSM Idle/Walk/Sprint/Crouch, estamina e status fisiológicos), `FlashlightRig` + shader de cone volumétrico, Modo Ferramenta 1ª pessoa, `EnvironmentAlanWake.tscn` + `TaperaTestStage.tscn`, `PATCH-003` e GUT 11/11 verdes. | Iniciar `02.1` (`CharacterProfile.gd`, `ItemData.gd`, `LoreDocument.gd`) após autorização do Mestre. |
 | `2026-12-07 10:18` | `Sprint 02 (02.1–02.5)` | Criados `CharacterProfile`, `ItemData`, `LoreDocument`, 13 `.glb` via Blender 5.3.0, 11 itens + 9 perfis + manifesto S-09 `.tres`, `InventorySystem`, `CharacterSelectUI.tscn`, `TimeCycleManager` e `SaveSystem` (JSON) com GUT 17/17 verdes. | Iniciar `03.1` (`Z01_CidadeSegura`) após autorização do Mestre. |
+| `2026-12-07 10:39` | `Sprint 03 (03.1–03.4)` | Construídos `Interactable3D`, `Z01_CidadeSegura.tscn` (Base UUC, Armazém, Enfermaria, Saída Serra, 4 `HubNPC`s), `DialogueSystem` + 4 JSONs de lore, `SupplyShopSystem`, `UUCJournalUI.tscn` e GUT 22/22 verdes. | Iniciar `04.1` (`tools/gen_modules.py --kit all`) após autorização do Mestre. |

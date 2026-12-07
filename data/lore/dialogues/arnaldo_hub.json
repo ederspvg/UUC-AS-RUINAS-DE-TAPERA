@@ -1,0 +1,23 @@
+{
+  "npc_id": "arnaldo_folclore",
+  "entry_day": "start",
+  "entry_night": "start",
+  "nodes": {
+    "start": {
+      "speaker": "Prof. Arnaldo Viana",
+      "text": "Antes mesmo dos trilhos de 1922, os antigos evitavam o vale estreito da Serra do Mar — chamavam de Tapera e temiam fendas calcárias que exalavam ar metálico. Em 1969, o Projeto Serra Negra ergueu a falsa PCH Tapera ali.",
+      "choices": [
+        {
+          "label": "Registrar cronologia do Projeto Serra Negra (1969–1986)",
+          "next_id": "recorded",
+          "unlock_flags": ["clue_projeto_serra_negra", "clue_catacumbas_1986"]
+        }
+      ]
+    },
+    "recorded": {
+      "speaker": "Prof. Arnaldo Viana",
+      "text": "Fique atento às datas de março de 1986: o chamado Incidente da Quaresma foi a noite em que a energia caiu e as travas do subsolo cederam.",
+      "choices": []
+    }
+  }
+}

@@ -1,0 +1,209 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/hub/Z01_CidadeSegura.gd" id="1_hub"]
+[ext_resource type="PackedScene" path="res://scenes/world/EnvironmentAlanWake.tscn" id="2_env"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/systems/DialogueSystem.gd" id="4_dlg"]
+[ext_resource type="Script" path="res://scripts/systems/SupplyShopSystem.gd" id="5_shop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/UUCJournalUI.tscn" id="6_journal_ui"]
+[ext_resource type="Script" path="res://scripts/Interactable3D.gd" id="7_inter"]
+[ext_resource type="Script" path="res://scenes/npcs/HubNPC.gd" id="8_npc"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/joaquim_ferrovia.glb" id="9_joaquim"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/helena_eng.glb" id="10_helena"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/arnaldo_folclore.glb" id="11_arnaldo"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/mateus_arquivista.glb" id="12_mateus"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(48, 0.4, 48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+size = Vector3(48, 0.4, 48)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_point"]
+radius = 1.6
+
+[node name="Z01_CidadeSegura" type="Node3D" node_paths=PackedStringArray("player", "environment_controller", "dialogue_system", "shop_system", "journal_ui", "rest_point", "shop_point", "infirmary_point", "journal_point", "exit_serra_point", "hub_npcs")]
+script = ExtResource("1_hub")
+player = NodePath("Player")
+environment_controller = NodePath("EnvironmentAlanWake")
+dialogue_system = NodePath("Systems/DialogueSystem")
+shop_system = NodePath("Systems/SupplyShopSystem")
+journal_ui = NodePath("CanvasLayer/UUCJournalUI")
+rest_point = NodePath("HubBuildings/BaseUUC/RestPoint")
+shop_point = NodePath("HubBuildings/Armazem/SupplyShopPoint")
+infirmary_point = NodePath("HubBuildings/Enfermaria/InfirmaryPoint")
+journal_point = NodePath("HubBuildings/BaseUUC/JournalBoardPoint")
+exit_serra_point = NodePath("HubBuildings/SaidaSerra/ExitSerraPoint")
+hub_npcs = [NodePath("NPCs/Joaquim"), NodePath("NPCs/Helena"), NodePath("NPCs/Arnaldo"), NodePath("NPCs/Mateus")]
+
+[node name="EnvironmentAlanWake" parent="." instance=ExtResource("2_env")]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="DialogueSystem" type="Node" parent="Systems"]
+script = ExtResource("4_dlg")
+
+[node name="SupplyShopSystem" type="Node" parent="Systems"]
+script = ExtResource("5_shop")
+
+[node name="HubBuildings" type="Node3D" parent="."]
+
+[node name="BaseUUC" type="Node3D" parent="HubBuildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -4)
+
+[node name="RestPoint" type="Area3D" parent="HubBuildings/BaseUUC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"rest_base_uuc"
+prompt_text = "Descansar e Salvar [E]"
+interaction_kind = &"rest"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HubBuildings/BaseUUC/RestPoint"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="JournalBoardPoint" type="Area3D" parent="HubBuildings/BaseUUC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"journal_board"
+prompt_text = "Quadro de Pistas UUC [E]"
+interaction_kind = &"journal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HubBuildings/BaseUUC/JournalBoardPoint"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="Armazem" type="Node3D" parent="HubBuildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4)
+
+[node name="SupplyShopPoint" type="Area3D" parent="HubBuildings/Armazem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"supply_shop"
+prompt_text = "Armazém de Suprimentos [E]"
+interaction_kind = &"shop"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HubBuildings/Armazem/SupplyShopPoint"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="Enfermaria" type="Node3D" parent="HubBuildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 5)
+
+[node name="InfirmaryPoint" type="Area3D" parent="HubBuildings/Enfermaria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"infirmary"
+prompt_text = "Posto Médico Informal [E]"
+interaction_kind = &"infirmary"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HubBuildings/Enfermaria/InfirmaryPoint"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="SaidaSerra" type="Node3D" parent="HubBuildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+
+[node name="ExitSerraPoint" type="Area3D" parent="HubBuildings/SaidaSerra"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"exit_to_z02"
+prompt_text = "Seguir para a Serra (Z02 Estação) [E]"
+interaction_kind = &"exit_serra"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HubBuildings/SaidaSerra/ExitSerraPoint"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="NPCs" type="Node3D" parent="."]
+
+[node name="Joaquim" type="Node3D" parent="NPCs" node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -8)
+script = ExtResource("8_npc")
+npc_id = &"joaquim_ferrovia"
+display_name = "Seu Joaquim Ferreira"
+dialogue_json_path = "res://data/lore/dialogues/joaquim_hub.json"
+interactable = NodePath("Interactable")
+
+[node name="Model" parent="NPCs/Joaquim" instance=ExtResource("9_joaquim")]
+
+[node name="Interactable" type="Area3D" parent="NPCs/Joaquim"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"npc_joaquim"
+prompt_text = "Conversar com Seu Joaquim [E]"
+interaction_kind = &"npc"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCs/Joaquim/Interactable"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="Helena" type="Node3D" parent="NPCs" node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 3)
+script = ExtResource("8_npc")
+npc_id = &"helena_eng"
+display_name = "Eng. Helena Costa"
+dialogue_json_path = "res://data/lore/dialogues/helena_hub.json"
+interactable = NodePath("Interactable")
+
+[node name="Model" parent="NPCs/Helena" instance=ExtResource("10_helena")]
+
+[node name="Interactable" type="Area3D" parent="NPCs/Helena"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"npc_helena"
+prompt_text = "Conversar com Eng. Helena [E]"
+interaction_kind = &"npc"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCs/Helena/Interactable"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="Arnaldo" type="Node3D" parent="NPCs" node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -7)
+script = ExtResource("8_npc")
+npc_id = &"arnaldo_folclore"
+display_name = "Prof. Arnaldo Viana"
+dialogue_json_path = "res://data/lore/dialogues/arnaldo_hub.json"
+interactable = NodePath("Interactable")
+
+[node name="Model" parent="NPCs/Arnaldo" instance=ExtResource("11_arnaldo")]
+
+[node name="Interactable" type="Area3D" parent="NPCs/Arnaldo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"npc_arnaldo"
+prompt_text = "Conversar com Prof. Arnaldo [E]"
+interaction_kind = &"npc"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCs/Arnaldo/Interactable"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="Mateus" type="Node3D" parent="NPCs" node_paths=PackedStringArray("interactable")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -2)
+script = ExtResource("8_npc")
+npc_id = &"mateus_arquivista"
+display_name = "Mateus \"Prata\" Alves"
+dialogue_json_path = "res://data/lore/dialogues/mateus_hub.json"
+interactable = NodePath("Interactable")
+
+[node name="Model" parent="NPCs/Mateus" instance=ExtResource("12_mateus")]
+
+[node name="Interactable" type="Area3D" parent="NPCs/Mateus"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("7_inter")
+interaction_id = &"npc_mateus"
+prompt_text = "Conversar com Mateus \"Prata\" [E]"
+interaction_kind = &"npc"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCs/Mateus/Interactable"]
+shape = SubResource("SphereShape3D_point")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UUCJournalUI" parent="CanvasLayer" instance=ExtResource("6_journal_ui")]

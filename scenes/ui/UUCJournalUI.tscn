@@ -1,0 +1,152 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/UUCJournalUI.gd" id="1_journal"]
+
+[node name="UUCJournalUI" type="Control" node_paths=PackedStringArray("tab_container", "header_status_label", "map_list_label", "clues_list_label", "trophies_list_label", "shop_currency_label", "shop_items_box", "shop_feedback_label", "dialogue_panel", "dialogue_speaker_label", "dialogue_body_label", "dialogue_choices_box")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_journal")
+tab_container = NodePath("JournalPanel/MainVBox/TabContainer")
+header_status_label = NodePath("JournalPanel/MainVBox/HeaderHBox/HeaderStatusLabel")
+map_list_label = NodePath("JournalPanel/MainVBox/TabContainer/Mapa de Tapera/MapListLabel")
+clues_list_label = NodePath("JournalPanel/MainVBox/TabContainer/Pistas & Lore/CluesListLabel")
+trophies_list_label = NodePath("JournalPanel/MainVBox/TabContainer/Troféus/TrophiesListLabel")
+shop_currency_label = NodePath("JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox/ShopCurrencyLabel")
+shop_items_box = NodePath("JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox/ShopItemsBox")
+shop_feedback_label = NodePath("JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox/ShopFeedbackLabel")
+dialogue_panel = NodePath("DialoguePanel")
+dialogue_speaker_label = NodePath("DialoguePanel/DialogueVBox/SpeakerLabel")
+dialogue_body_label = NodePath("DialoguePanel/DialogueVBox/BodyLabel")
+dialogue_choices_box = NodePath("DialoguePanel/DialogueVBox/ChoicesBox")
+
+[node name="JournalPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = 36.0
+offset_right = -48.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="JournalPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderHBox" type="HBoxContainer" parent="JournalPanel/MainVBox"]
+layout_mode = 2
+
+[node name="HeaderStatusLabel" type="Label" parent="JournalPanel/MainVBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "DIÁRIO UUC"
+
+[node name="CloseButton" type="Button" parent="JournalPanel/MainVBox/HeaderHBox"]
+layout_mode = 2
+text = "Fechar"
+
+[node name="TabContainer" type="TabContainer" parent="JournalPanel/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Mapa de Tapera" type="MarginContainer" parent="JournalPanel/MainVBox/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MapListLabel" type="Label" parent="JournalPanel/MainVBox/TabContainer/Mapa de Tapera"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Pistas & Lore" type="MarginContainer" parent="JournalPanel/MainVBox/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="CluesListLabel" type="Label" parent="JournalPanel/MainVBox/TabContainer/Pistas & Lore"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Troféus" type="MarginContainer" parent="JournalPanel/MainVBox/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="TrophiesListLabel" type="Label" parent="JournalPanel/MainVBox/TabContainer/Troféus"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="Armazém & Base" type="MarginContainer" parent="JournalPanel/MainVBox/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="ShopVBox" type="VBoxContainer" parent="JournalPanel/MainVBox/TabContainer/Armazém & Base"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShopCurrencyLabel" type="Label" parent="JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox"]
+layout_mode = 2
+text = "Saldo disponível: R$ 100"
+
+[node name="ShopItemsBox" type="VBoxContainer" parent="JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ActionsHBox" type="HBoxContainer" parent="JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RestButton" type="Button" parent="JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox/ActionsHBox"]
+layout_mode = 2
+text = "Descansar (Avançar Turno & Salvar)"
+
+[node name="InfirmaryButton" type="Button" parent="JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox/ActionsHBox"]
+layout_mode = 2
+text = "Enfermaria (Curar Saúde & Status)"
+
+[node name="ShopFeedbackLabel" type="Label" parent="JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox"]
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -230.0
+offset_right = -64.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="DialogueVBox" type="VBoxContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeakerLabel" type="Label" parent="DialoguePanel/DialogueVBox"]
+layout_mode = 2
+text = "NPC"
+
+[node name="BodyLabel" type="Label" parent="DialoguePanel/DialogueVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+autowrap_mode = 3
+
+[node name="ChoicesBox" type="VBoxContainer" parent="DialoguePanel/DialogueVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[connection signal="pressed" from="JournalPanel/MainVBox/HeaderHBox/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox/ActionsHBox/RestButton" to="." method="_on_rest_button_pressed"]
+[connection signal="pressed" from="JournalPanel/MainVBox/TabContainer/Armazém & Base/ShopVBox/ActionsHBox/InfirmaryButton" to="." method="_on_infirmary_button_pressed"]

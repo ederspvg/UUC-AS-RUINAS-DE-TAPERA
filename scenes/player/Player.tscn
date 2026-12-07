@@ -19,6 +19,9 @@ height = 1.75
 radius = 0.35
 height = 1.05
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.2
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_cone"]
 top_radius = 0.04
 bottom_radius = 2.6
@@ -38,7 +41,7 @@ shader_parameter/cone_length = 14.0
 shader_parameter/dust_speed = 0.35
 shader_parameter/dust_amount = 0.25
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("state_machine", "camera_pivot", "spring_arm", "camera", "standing_collision", "crouching_collision", "visual_root", "flashlight_rig", "tool_raycast", "inventory")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("state_machine", "camera_pivot", "spring_arm", "camera", "standing_collision", "crouching_collision", "visual_root", "flashlight_rig", "tool_raycast", "inventory", "interaction_area")]
 script = ExtResource("1_player")
 state_machine = NodePath("StateMachine")
 camera_pivot = NodePath("CameraPivot")
@@ -50,6 +53,7 @@ visual_root = NodePath("VisualRoot")
 flashlight_rig = NodePath("CameraPivot/FlashlightRig")
 tool_raycast = NodePath("CameraPivot/SpringArm3D/Camera3D/ToolRayCast")
 inventory = NodePath("InventorySystem")
+interaction_area = NodePath("InteractionArea")
 
 [node name="StandingCollision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
@@ -122,3 +126,10 @@ script = ExtResource("6_crouch")
 
 [node name="InventorySystem" type="Node" parent="."]
 script = ExtResource("10_inventory")
+
+[node name="InteractionArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+shape = SubResource("SphereShape3D_interact")

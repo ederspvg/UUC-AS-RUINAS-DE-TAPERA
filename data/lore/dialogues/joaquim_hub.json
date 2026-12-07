@@ -1,0 +1,39 @@
+{
+  "npc_id": "joaquim_ferrovia",
+  "entry_day": "day_refusal",
+  "entry_night": "night_intro",
+  "nodes": {
+    "day_refusal": {
+      "speaker": "Seu Joaquim Ferreira",
+      "text": "Aqui não é lugar para curioso de cidade grande. De dia a Guarda Florestal vigia a praça. Volte quando cair a noite e a neblina fechar.",
+      "choices": []
+    },
+    "night_intro": {
+      "speaker": "Seu Joaquim Ferreira",
+      "text": "Você é do tal clube UUC, né? Baixe a voz. Em 1985 eu conduzi dois vagões lacrados — CARGA S-09 — até o desvio da falsa hidrelétrica. O cheiro lá dentro não era óleo nem café.",
+      "choices": [
+        {
+          "label": "Como entro na Estação Ferroviária (Z02)?",
+          "next_id": "gate_code",
+          "unlock_flag": "clue_gate_code_z02",
+          "unlock_lore": "lore_joaquim_vagoes_1985"
+        },
+        {
+          "label": "O que houve com os operários em 1986?",
+          "next_id": "workers_truth",
+          "unlock_flag": "clue_operarios_1986"
+        }
+      ]
+    },
+    "gate_code": {
+      "speaker": "Seu Joaquim Ferreira",
+      "text": "O cadeado do galpão lateral usa a combinação 1986. Cuidado com os vigias terceirizados — se te confirmarem na lanterna, chamam a Guarda Florestal pelo rádio.",
+      "choices": []
+    },
+    "workers_truth": {
+      "speaker": "Seu Joaquim Ferreira",
+      "text": "Disseram que foi deslizamento na Quaresma. Mentira. Os pedreiros que abriram os nichos nas catacumbas ligando os trilhos à serra nunca voltaram.",
+      "choices": []
+    }
+  }
+}
