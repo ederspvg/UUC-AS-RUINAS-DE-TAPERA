@@ -17,6 +17,7 @@
 | `PATCH-002` | `2026-12-07` | `Sprint 00` | `Áudio/Textura` | `ValueError` em `tools/gen_audio.py` ao passar vetor LFO como `cutoff` escalar no filtro `butter` | `Aplicado` |
 | `PATCH-003` | `2026-12-07` | `Sprint 01` | `GDScript` | Polling de `inspect_camera` no `_physics_process` de `Player.gd` sobrescrevia `set_first_person_mode()` + timing de `Input.action_press` no teste GUT | `Aplicado` |
 | `PATCH-004` | `2026-12-07` | `Sprint 10` | `GDScript` | `_on_flash_detected` em `ThreatActorBase.gd` sobrescrevia estado `Flee` do `ChupacabraNPC` ao usar sinalizador + `await physics_frame` em `RigidBody3D` | `Aplicado` |
+| `PATCH-005` | `2026-12-07` | `Sprint 11` | `Áudio/Textura` | Extensão de `tools/gen_audio.py` adicionando `sfx_footstep_metal.ogg` e `sfx_radio_static.ogg` (sincronizar com `ferramentas.MD` na v2) | `Aplicado` |
 
 ---
 
@@ -245,9 +246,37 @@
 
 ---
 
+### [PATCH-005] Expansão do Banco Sonoro em `tools/gen_audio.py` (Metal & Rádio)
+* **Data/Hora:** 2026-12-07 12:55
+* **Sprint / Sub-tarefa:** Sprint 11 — 11.1 (Banco completo `.ogg`)
+* **Categoria:** `Áudio/Textura`
+* **Commit Relacionado:** `7f063af`
+
+#### 1. Sintoma Observado
+* `tools/gen_audio.py` original gerava 11 arquivos `.ogg`, sem os efeitos dedicados de passos metálicos (`Z02` passarela) e estática de rádio (`SecurityGuardNPC` / VHF).
+
+#### 2. Causa Raiz
+* O script extraído na Sprint 00 cobria apenas `wood`, `water` e `gravel`.
+
+#### 3. Correção Aplicada (Arquivos & Scripts)
+* **Arquivos modificados:**
+  * `tools/gen_audio.py` *(sincronizar com `ferramentas.MD` na revisão v2)*
+* **Resumo técnico:** Adicionados `gen_footstep("metal")` e `gen_radio_static()` totalizando 13 arquivos `.ogg`.
+
+#### 4. Validação Pós-Correção
+* **Comando executado:** `python tools/gen_audio.py --all --out assets/audio` + GUT `test_sprint11_audio_and_settings.gd`
+* **Resultado:** `PASS (13/13 .ogg gerados via FFmpeg 9.1 e carregados pelo AudioDirector)`
+
+#### 5. Regra Preventiva para `escopo-game-v2.MD`
+* Manter paridade entre os eventos de áudio definidos na Constituição/Sprints e o dicionário `bank` de `tools/gen_audio.py` em `ferramentas.MD`.
+
+---
+
 ## 4. PROTOCOLO DE FUSÃO (`escopo-game.MD` + `patch-update.MD` -> `escopo-game-v2.MD`)
 
 Quando o Mestre Éder e o Arquiteto (Goblin/Faísca) decidirem consolidar a **v2** (seja após a `Sprint 12` ou ao atingir um marco importante):
 1. Ler todos os itens da Seção 5 (*Regra Preventiva*) de cada `[PATCH-XXX]` acima.
 2. Incorporar as regras novas na **Seção 3 (Constituição de Engenharia)** e atualizar os scripts da pasta `tools/` no **`ferramentas.MD`**.
 3. Arquivar os patches absorvidos com tag `[ABSORVIDO NA V2]` para manter o histórico limpo e enxuto para a janela de contexto do Antigravity.
+
+**Estado na Release v1.0.0:** Documento preparado para consolidação em [`escopo-game-v2.MD`](file:///d:/EDER/DEV/PROJETOS_GITHUB/UUC-AS-RUINAS-DE-TAPERA/escopo-game-v2.MD) absorvendo `PATCH-001` a `PATCH-005`.
